@@ -135,7 +135,12 @@ window.Yuito = window.Yuito || {};
   function load() {
     state.hidden = false; state.textContent = 'Cargando catálogo…';
     return Y.catalogService.load().then(function (data) {
-      products = data.products; Y.catalog.products = products;
+      // Los diseños de uñas (categoría «yuito-nails») van a su propia sección, no al catálogo general.
+      var NAILS = 'yuito-nails';
+      var nails = data.products.filter(function (p) { return p.category && p.category.slug === NAILS; });
+      products = data.products.filter(function (p) { return !(p.category && p.category.slug === NAILS); });
+      Y.catalog.products = products;
+      if (Y.nails) Y.nails.render(nails);
       var cats = Y.catalogService.categoriesOf(products, data.order);
       renderChips(cats); renderCategories(cats);
       renderGrid();
