@@ -180,3 +180,23 @@ html.in-nails #hook{opacity:0}
 .nd:disabled{opacity:1}
 .nd:disabled > *{opacity:.45}
 .nd:disabled .nd-price{opacity:1;color:#7a1730;font-weight:700}
+
+/* Paleta «lila y ciruela»: conversa con el lila del logo de Yüito, con toques champaña */
+.nails{--wine:#4f2a5e;--berry:#8a5fa6;--rose:#ece4f4;color:#2b2233;background:
+  radial-gradient(55% 45% at 92% 15%,rgba(167,139,214,.20) 0%,transparent 70%),
+  radial-gradient(45% 40% at 5% 88%,rgba(201,166,107,.14) 0%,transparent 70%),
+  linear-gradient(180deg,var(--bg) 0%,#f4f0f6 150px,#efeaf4 100%)}
+.nails-mark{color:#3d2149}
+.nails-mark em{background:linear-gradient(100deg,#5b2f6e 0%,#8a5fa6 50%,#c9a66b 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nails .nails-btn{background:linear-gradient(135deg,#6a3a80 0%,#4f2a5e 55%,#3a1f47 100%);background-size:200% 200%;border-color:#4f2a5e}
+.nc{border-color:#cdbadf;color:#4f2a5e}
+.nc[aria-pressed="true"]{background:linear-gradient(135deg,#6a3a80,#4a2759);border-color:#4f2a5e;color:#fff}
+.nd[aria-checked="true"]{border-color:#7a4f93;box-shadow:0 0 0 4px rgba(138,95,166,.18),0 14px 24px -16px rgba(43,34,51,.45)}
+.nd[aria-checked="true"] .nd-name::before{color:#c9a66b}
+.nd img,.nd-noimg{background:#ece4f4}
+.nd-noimg{background:linear-gradient(110deg,#ece4f4 30%,#f6f1fa 50%,#ece4f4 70%) 0 0/200% 100%}
+.nd-price{color:#6d6277}
+.nd:disabled .nd-price{color:#4f2a5e}
+.nails-cta{box-shadow:0 10px 30px -14px rgba(43,34,51,.35)}
+.nails-kit li::before{color:#c9a66b}
+.nails-guide summary,.nails-more summary,.nails-h,.nails-set legend{color:#4f2a5e}
