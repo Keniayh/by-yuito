@@ -15,6 +15,7 @@ window.Yuito = window.Yuito || {};
     if (pick.largo) parts.push(pick.largo);
     if (pick.talla) parts.push(pick.talla === 'No sé mi talla' ? 'talla por medir' : 'talla ' + pick.talla);
     sum.textContent = parts.length ? 'Su kit: ' + parts.join(' · ') : 'Elija un diseño para empezar.';
+    var cta = sum.parentNode; cta.classList.remove('bump'); void cta.offsetWidth; if (parts.length) cta.classList.add('bump');
     var msg = 'Hola, quiero un kit de uñas Press On de Yüito Nails.' +
       '\nDiseño: ' + (pick.diseno ? pick.diseno.name : 'por definir') +
       '\nForma: ' + (pick.forma || 'por definir') +
@@ -58,7 +59,13 @@ window.Yuito = window.Yuito || {};
       var items = list && list.length ? list : FALLBACK;
       items.forEach(function (p) { rail.appendChild(card(p)); });
       if (items.length === 1) rail.firstChild.click();
-      if (!rail.dataset.ready) { rail.dataset.ready = '1'; chips(); }
+      if (!rail.dataset.ready) {
+        rail.dataset.ready = '1'; chips();
+        var root = document.documentElement;
+        document.addEventListener('pointermove', function (e) {
+          root.classList.toggle('in-nails', !!(e.target.closest && e.target.closest('#nails')));
+        }, { passive: true });
+      }
       summary();
     }
   };

@@ -146,3 +146,37 @@
   .nails-cta{border-radius:20px;flex-direction:column;align-items:stretch;padding:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}
   .nails-cta .btn{width:100%}
 }
+/* En Yüito Nails el cursor es el normal del sistema (el gancho es propio del crochet) */
+html.has-hook .nails,html.has-hook .nails *{cursor:auto!important}
+html.has-hook .nails :is(a,button,summary,.nc,.nd){cursor:pointer!important}
+html.in-nails #hook{opacity:0}
+
+/* Yüito Nails: degradados suaves y movimiento (sin empalagar) */
+.nails{background:radial-gradient(120% 70% at 100% 0%,#f3e1e1 0%,transparent 60%),radial-gradient(90% 60% at 0% 100%,#efe6dc 0%,transparent 60%),#f6f1ed}
+.nails-mark em{background:linear-gradient(100deg,#7a1730 0%,#b04a66 55%,#d98a9c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.nails .nails-btn{background:linear-gradient(135deg,#8c1c3a 0%,#7a1730 50%,#5e1124 100%);background-size:200% 200%;transition:background-position .4s ease,transform .12s,box-shadow .12s}
+.nails .nails-btn:hover{background-position:100% 100%}
+.nc[aria-pressed="true"],.nails-steps span{background:linear-gradient(135deg,#8c1c3a,#651329)}
+.nd{transition:border-color .2s,transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.nd:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 14px 24px -16px rgba(58,21,32,.45)}
+.nd img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.nd:hover img{transform:scale(1.04)}
+.nd[aria-checked="true"]{box-shadow:0 0 0 4px rgba(176,74,102,.18),0 14px 24px -16px rgba(58,21,32,.45)}
+.nc{transition:background-color .2s,color .2s,transform .12s}
+.nc:active{transform:scale(.96)}
+@keyframes nd-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.nails-rail .nd{animation:nd-in .5s cubic-bezier(.2,.8,.2,1) both}
+.nails-rail .nd:nth-child(2){animation-delay:.06s}.nails-rail .nd:nth-child(3){animation-delay:.12s}.nails-rail .nd:nth-child(4){animation-delay:.18s}.nails-rail .nd:nth-child(n+5){animation-delay:.24s}
+@keyframes sum-pop{0%{transform:scale(1)}40%{transform:scale(1.025)}100%{transform:scale(1)}}
+.nails-cta.bump{animation:sum-pop .35s ease}
+@keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+.nd-noimg{background:linear-gradient(110deg,#efe3df 30%,#f7efec 50%,#efe3df 70%) 0 0/200% 100%;animation:shimmer 2.4s linear infinite}
+@media (prefers-reduced-motion:reduce){.nails-rail .nd,.nd-noimg,.nails-cta.bump{animation:none}.nd,.nd img,.nc{transition:none}}
+/* Que la sección continúe el fondo de la página (y de la barra) en vez de cortarlo */
+.nails{border-radius:0;margin-top:56px;background:
+  radial-gradient(60% 45% at 92% 18%,rgba(214,150,166,.16) 0%,transparent 70%),
+  radial-gradient(50% 40% at 6% 85%,rgba(196,168,140,.14) 0%,transparent 70%),
+  linear-gradient(180deg,var(--bg) 0%,#f6efea 140px,#f4ece8 100%)}
+.nd:disabled{opacity:1}
+.nd:disabled > *{opacity:.45}
+.nd:disabled .nd-price{opacity:1;color:#7a1730;font-weight:700}
