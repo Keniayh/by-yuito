@@ -200,3 +200,22 @@ html.in-nails #hook{opacity:0}
 .nails-cta{box-shadow:0 10px 30px -14px rgba(43,34,51,.35)}
 .nails-kit li::before{color:#c9a66b}
 .nails-guide summary,.nails-more summary,.nails-h,.nails-set legend{color:#4f2a5e}
+
+/* Layout más de página: sin huecos */
+.nails-opts{align-items:start}
+.nails-guide{margin-top:18px;padding:12px 18px;border:1px solid #e3d8ec}
+.nails-guide ol{grid-template-columns:repeat(3,1fr);gap:8px 24px}
+.nails-more{display:block;margin-top:36px;background:#fff;border-radius:18px;padding:4px 20px;border:1px solid #e3d8ec}
+.nails-more details{background:none;border-radius:0;padding:0;border-bottom:1px solid #eee6f3}
+.nails-more details:last-child{border-bottom:0}
+.nails-more summary{min-height:56px;justify-content:space-between;list-style:none}
+.nails-more summary::-webkit-details-marker{display:none}
+.nails-more summary::after{content:"+";font-size:1.4rem;font-weight:400;color:#8a5fa6;transition:transform .2s}
+.nails-more details[open] summary::after{transform:rotate(45deg)}
+.nails-more details > :not(summary){padding-bottom:16px;max-width:720px}
+.nails-kit{grid-template-columns:repeat(3,max-content);gap:6px 28px}
+@media (min-width:721px){
+  .nails-rail{grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));overflow:visible;scroll-snap-type:none}
+  .nails-rail:has(> .nd:only-child){grid-template-columns:minmax(200px,280px)}
+}
+@media (max-width:900px){.nails-guide ol{grid-template-columns:1fr}.nails-kit{grid-template-columns:1fr 1fr}}
