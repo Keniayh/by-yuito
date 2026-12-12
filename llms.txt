@@ -1,0 +1,17 @@
+# Yüito (by.yuito)
+
+> Marca de tejidos a crochet hechos a mano en Bucaramanga, Santander, Colombia. Todo se hace por encargo y los pedidos se toman por WhatsApp.
+
+## Qué vende
+- Bolsos tejidos a crochet
+- Amigurumis (muñecos tejidos) y figuras personalizadas
+- Piezas por encargo
+- Yüito Nails: kits de uñas Press On reutilizables (diseño, forma, largo y talla a elección). El kit trae 10 uñas, pegante, adhesivos, lima, palito de naranjo y pads de alcohol.
+
+## Cómo pedir
+- WhatsApp: +57 323 220 3614 (https://wa.me/573232203614)
+- Instagram: @by.yuito (https://www.instagram.com/by.yuito/)
+- Entregas y envíos: se coordinan por WhatsApp.
+
+## Páginas
+- [Catálogo y pedidos](https://by-yuito.vercel.app/)
