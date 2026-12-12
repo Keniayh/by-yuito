@@ -15,3 +15,4 @@
 
 ## Páginas
 - [Catálogo y pedidos](https://by-yuito.vercel.app/)
+- [Yüito Nails: uñas Press On](https://by-yuito.vercel.app/nails.html)

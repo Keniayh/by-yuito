@@ -219,3 +219,75 @@ html.in-nails #hook{opacity:0}
   .nails-rail:has(> .nd:only-child){grid-template-columns:minmax(200px,280px)}
 }
 @media (max-width:900px){.nails-guide ol{grid-template-columns:1fr}.nails-kit{grid-template-columns:1fr 1fr}}
+
+/* ===== Botón llamativo en el inicio hacia Yüito Nails ===== */
+.promo-nails{display:inline-flex;align-items:center;gap:10px;margin-bottom:18px;padding:6px 14px 6px 6px;border-radius:999px;text-decoration:none;color:#3d2149;font-size:.95rem;
+  background:linear-gradient(#fff,#fff) padding-box,linear-gradient(110deg,#8a5fa6,#c9a66b,#8a5fa6) border-box;border:1.5px solid transparent;background-size:100% 100%,200% 100%;
+  box-shadow:0 8px 22px -14px rgba(79,42,94,.6);animation:pn-border 4s linear infinite;transition:transform .2s,box-shadow .2s}
+.promo-nails:hover{transform:translateY(-2px);box-shadow:0 12px 26px -14px rgba(79,42,94,.7)}
+.pn-tag{background:linear-gradient(135deg,#6a3a80,#4f2a5e);color:#fff;font-weight:700;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.pn-txt b{font-weight:700}
+.pn-go{font-weight:700;color:#8a5fa6;transition:transform .2s}
+.promo-nails:hover .pn-go{transform:translateX(3px)}
+@keyframes pn-border{to{background-position:0 0,-200% 0}}
+.nav .nav-new{position:relative}
+.nav .nav-new::after{content:"";position:absolute;top:2px;right:-8px;width:7px;height:7px;border-radius:50%;background:#8a5fa6;box-shadow:0 0 0 3px rgba(138,95,166,.2)}
+@media (prefers-reduced-motion:reduce){.promo-nails{animation:none}}
+
+/* ===== Página Yüito Nails ===== */
+.nails-page{margin-top:0;padding-block:0 0}
+.nails-page > section:not(.band){padding-block:56px}
+.nails-page .nails-h2{font-family:var(--f-display);font-weight:600;font-size:clamp(1.7rem,4vw,2.3rem);color:#3d2149;line-height:1.1;margin:0 0 6px}
+.nails-page .ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nh{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-top:40px!important}
+.nh-tag{display:inline-block;font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:#7a4f93;background:#fff;border:1px solid #e3d8ec;border-radius:999px;padding:5px 12px;margin-bottom:14px}
+.nh .nails-mark{font-size:clamp(3rem,9vw,5rem)}
+.nh-perks{list-style:none;padding:0;margin:22px 0 26px;display:flex;flex-wrap:wrap;gap:10px}
+.nh-perks li{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e3d8ec;border-radius:999px;padding:7px 14px 7px 10px;font-weight:600;font-size:.95rem;color:#4f2a5e}
+.nh-perks .ic{width:20px;height:20px;color:#8a5fa6}
+.nh .actions{display:flex;flex-wrap:wrap;gap:12px}
+.nh-art{position:relative;padding:0 0 40px 40px}
+.nh-art img{display:block;border-radius:22px;box-shadow:0 24px 50px -28px rgba(43,34,51,.55)}
+.nh-main{width:100%;height:auto;aspect-ratio:585/675;object-fit:cover;transform:rotate(-2deg)}
+.nh-sub{position:absolute;left:0;bottom:0;width:42%;height:auto;aspect-ratio:666/790;object-fit:cover;border:6px solid #fff;transform:rotate(4deg)}
+.nails-pick{scroll-margin-top:64px}
+.nails-pick .nails-h:first-of-type{margin-top:18px}
+.nk{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:center}
+.nk-photo{margin:0}.nk-photo img{width:100%;height:auto;display:block;border-radius:22px;box-shadow:0 20px 44px -28px rgba(43,34,51,.5)}
+.nk-list{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.nk-list li{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid #ece4f4;border-radius:16px;padding:14px 16px;transition:transform .2s,box-shadow .2s}
+.nk-list li:hover{transform:translateY(-2px);box-shadow:0 12px 24px -18px rgba(79,42,94,.5)}
+.nk-list .ic,.np-list .ic{width:42px;height:42px;padding:9px;border-radius:12px;background:linear-gradient(135deg,#f1e9f7,#e6dbf0);color:#5b2f6e}
+.nk-list b{display:block;color:#3d2149}.nk-list span{display:block;font-size:.93rem;color:#6d6277;margin-top:2px}
+.np-list{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.np-list li{position:relative;background:#fff;border:1px solid #ece4f4;border-radius:20px;padding:22px}
+.np-list .ic{width:52px;height:52px;padding:12px;border-radius:16px}
+.paso-n{position:absolute;top:18px;right:20px;font-family:var(--f-display);font-weight:700;font-size:2.2rem;line-height:1;background:linear-gradient(135deg,#d9c8e6,#c9a66b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.np-list h3{font-family:var(--f-display);font-weight:600;font-size:1.2rem;color:#3d2149;margin:14px 0 6px}
+.np-list p{margin:0;color:#4a4052}
+.np-tip{display:flex;gap:10px;align-items:center;margin-top:18px;color:#4f2a5e;font-weight:600}
+.np-tip .ic{color:#c9a66b}
+.nf .nails-more{margin-top:18px}
+.nf .nails-more details{border-bottom:0}
+@media (max-width:900px){
+  .nh,.nk{grid-template-columns:1fr;gap:28px}
+  .nh-art{max-width:420px;margin-inline:auto;width:100%}
+  .np-list{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .nails-page > section:not(.band){padding-block:40px}
+  .nk-list{grid-template-columns:1fr}
+  .nh .actions .btn{flex:1 1 100%;text-align:center;justify-content:center}
+  .promo-nails{font-size:.88rem}
+}
+.nh h1.nails-mark{color:#3d2149;text-shadow:none;letter-spacing:0;font-size:clamp(3rem,9vw,5rem);line-height:1}
+.nh h1.nails-mark em{background:linear-gradient(100deg,#5b2f6e 0%,#8a5fa6 50%,#c9a66b 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nh{padding-bottom:24px!important}
+.nf .nails-more{padding:8px 22px}
+.nf-list{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px;margin:0}
+.nf-list dt{font-weight:700;color:#3d2149;margin-top:14px}
+.nf-list dd{margin:4px 0 14px;color:#4a4052}
+.nf-list{grid-auto-flow:column;grid-template-rows:auto auto}
+@media (max-width:900px){.nf-list{grid-auto-flow:row;grid-template-columns:1fr;grid-template-rows:none}}
+.page-nails .band.deep{background:linear-gradient(135deg,#4f2a5e,#3a1f47)}
+@media (max-width:900px){.nk-photo img{max-height:300px;object-fit:cover}}

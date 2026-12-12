@@ -5,7 +5,7 @@ window.Yuito = window.Yuito || {};
 (function (Y) {
   var el = Y.dom.el, pick = { diseno: null, forma: null, largo: null, talla: null };
   var FALLBACK = [{ slug: 'kit', name: 'Diseño a su elección', price_cop: null, availability: 'disponible',
-    images: [{ url: 'assets/images/nails/kit-press-on.webp', alt: 'Kit Press On de Yüito Nails' }] }];
+    images: [{ url: 'assets/images/nails/tarjeta.webp', alt: 'Uñas Press On de Yüito Nails' }] }];
 
   function summary() {
     var sum = document.getElementById('nails-sum'), go = document.getElementById('nails-go');

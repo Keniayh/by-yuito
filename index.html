@@ -75,7 +75,7 @@
     <a class="mark" href="#inicio" aria-label="Yüito, inicio">Yüito</a>
     <nav class="nav" aria-label="Principal">
       <a href="#catalogo">Catálogo</a>
-      <a href="#nails">Nails</a>
+      <a href="nails.html" class="nav-new">Nails</a>
       <a href="#pedido">Pedido</a>
       <a href="#contacto">Contacto</a>
     </nav>
@@ -85,6 +85,7 @@
 <main id="inicio">
   <section class="wrap hero">
     <div class="hero-copy">
+      <a class="promo-nails" href="nails.html"><span class="pn-tag">Nuevo</span><span class="pn-txt"><b>Yüito Nails</b> · uñas Press On a su medida</span><span class="pn-go" aria-hidden="true">→</span></a>
       <h1>Yüito</h1>
       <p class="kick">Tejidos a crochet, hechos a mano.</p>
       <p class="lead">Bolsos, amigurumis y piezas personalizadas elaboradas en Bucaramanga y su área metropolitana. Entregas y envíos.</p>
@@ -137,69 +138,6 @@
     <nav class="pager" id="pager" aria-label="Páginas del catálogo" hidden></nav>
   </section>
 
-  <section class="nails" id="nails" aria-labelledby="t-nails"><div class="wrap">
-    <div class="nails-head">
-      <p class="nails-mark" id="t-nails"><span>Yüito</span> <em>Nails</em></p>
-      <p class="nails-lead">Uñas <strong>Press On</strong> reutilizables, listas en casa en minutos. Usted elige el diseño, la forma y el largo; nosotras las hacemos a su medida.</p>
-    </div>
-
-    <h3 class="nails-h">1 · Elija su diseño</h3>
-    <div class="nails-rail" id="nails-rail" role="radiogroup" aria-label="Diseños"></div>
-
-    <div class="nails-opts">
-      <fieldset class="nails-set"><legend>2 · Forma</legend>
-        <div class="nails-chips" data-opt="forma">
-          <button type="button" class="nc" aria-pressed="false"><i class="sh sh-almendra" aria-hidden="true"></i>Almendra</button>
-          <button type="button" class="nc" aria-pressed="false"><i class="sh sh-bailarina" aria-hidden="true"></i>Bailarina</button>
-          <button type="button" class="nc" aria-pressed="false"><i class="sh sh-cuadrada" aria-hidden="true"></i>Cuadrada</button>
-          <button type="button" class="nc" aria-pressed="false"><i class="sh sh-stiletto" aria-hidden="true"></i>Stiletto</button>
-        </div>
-      </fieldset>
-      <fieldset class="nails-set"><legend>Largo</legend>
-        <div class="nails-chips" data-opt="largo">
-          <button type="button" class="nc" aria-pressed="false">Corto</button>
-          <button type="button" class="nc" aria-pressed="false">Medio</button>
-          <button type="button" class="nc" aria-pressed="false">Largo</button>
-        </div>
-      </fieldset>
-      <fieldset class="nails-set"><legend>3 · Talla</legend>
-        <div class="nails-chips" data-opt="talla">
-          <button type="button" class="nc" aria-pressed="false">XS</button>
-          <button type="button" class="nc" aria-pressed="false">S</button>
-          <button type="button" class="nc" aria-pressed="false">M</button>
-          <button type="button" class="nc" aria-pressed="false">L</button>
-          <button type="button" class="nc" aria-pressed="false">No sé mi talla</button>
-        </div>
-      </fieldset>
-    </div>
-
-    <details class="nails-guide"><summary>¿Cómo sé mi talla?</summary>
-      <ol>
-        <li>Ponga cinta de enmascarar sobre la uña, de borde a borde, en la parte más ancha.</li>
-        <li>Marque los bordes, despegue la cinta y mida en milímetros con una regla.</li>
-        <li>Haga lo mismo en las 10 uñas y envíenos las medidas por WhatsApp. Si prefiere, elija «No sé mi talla» y le ayudamos.</li>
-      </ol>
-    </details>
-
-    <div class="nails-cta">
-      <p class="nails-sum" id="nails-sum" aria-live="polite">Elija un diseño para empezar.</p>
-      <a class="btn nails-btn" id="nails-go" href="#" target="_blank" rel="noopener">Pedir por WhatsApp</a>
-    </div>
-
-    <div class="nails-more">
-      <details><summary>Qué trae el kit</summary>
-        <ul class="nails-kit"><li>10 uñas Press On</li><li>Pegante</li><li>Adhesivos (pads)</li><li>Lima</li><li>Palito de naranjo</li><li>Pads de alcohol</li></ul>
-      </details>
-      <details><summary>Cómo se ponen</summary>
-        <ol><li>Limpie cada uña con el pad de alcohol y empuje la cutícula con el palito.</li><li>Lime suave la superficie de su uña.</li><li>Ponga pegante (dura más) o un adhesivo (se quita fácil) y presione la Press On unos segundos.</li></ol>
-      </details>
-      <details><summary>Preguntas frecuentes</summary>
-        <dl><dt>¿Se pueden reutilizar?</dt><dd>Sí. Retírelas con cuidado, límpielas y guárdelas en su tarjeta.</dd>
-        <dt>¿Pegante o adhesivo?</dt><dd>El pegante dura más; el adhesivo es ideal para un evento o para quitarlas el mismo día.</dd>
-        <dt>¿Cuánto se demora mi pedido?</dt><dd>Cada kit se hace por encargo; le confirmamos el tiempo y el valor por WhatsApp.</dd></dl>
-      </details>
-    </div>
-  </div></section>
 
   <section class="band" aria-labelledby="t-pasos"><div class="wrap">
     <h2 id="t-pasos">Cómo realizar su pedido</h2>
@@ -257,7 +195,6 @@
 <script src="js/modules/catalog.js" defer></script>
 <script src="js/modules/hero.js" defer></script>
 <script src="js/modules/order.js" defer></script>
-<script src="js/modules/nails.js" defer></script>
 <script src="js/modules/reveal.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
