@@ -327,7 +327,7 @@ html.in-nails #hook{opacity:0}
 .nh-art{position:relative;max-width:460px;width:100%;justify-self:end;padding:0 0 36px 64px}
 .nh-art img{border-radius:20px;box-shadow:0 26px 50px -30px rgba(58,30,40,.55)}
 .nh-main{width:100%;height:auto;aspect-ratio:700/975;object-fit:cover;transform:rotate(2deg)}
-.nh-sub{position:absolute;left:0;bottom:0;width:46%;height:auto;aspect-ratio:602/830;object-fit:cover;border:5px solid #fff;transform:rotate(-5deg)}
+.nh-sub{position:absolute;left:0;bottom:0;width:46%;height:auto;aspect-ratio:630/910;object-fit:cover;border:5px solid #fff;transform:rotate(-5deg)}
 .nk-photo img{aspect-ratio:1087/1447;object-fit:cover}
 .nk{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
 @media (max-width:900px){.nh-art{justify-self:center;max-width:360px;padding-left:52px}.nk-photo img{max-height:none}.nk-photo{max-width:420px;margin-inline:auto}}
