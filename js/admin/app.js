@@ -2,7 +2,7 @@
 window.Yuito = window.Yuito || {};
 (function (Y) {
   var el = Y.dom.el, A = Y.adminApi, U = Y.ui, shell, main, current = 'productos';
-  var TABS = [['productos', 'Productos', 'viewProducts'], ['categorias', 'Categorías', 'viewCategories'], ['respaldo', 'Respaldo', 'viewBackup']];
+  var TABS = [['productos', 'Productos', 'viewProducts'], ['nails', 'Nails', 'viewNails'], ['categorias', 'Categorías', 'viewCategories'], ['respaldo', 'Respaldo', 'viewBackup']];
 
   function show(node) { Y.dom.clear(main); main.appendChild(node); }
   function setShell(on) { shell.hidden = !on; }

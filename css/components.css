@@ -291,3 +291,8 @@ html.in-nails #hook{opacity:0}
 @media (max-width:900px){.nf-list{grid-auto-flow:row;grid-template-columns:1fr;grid-template-rows:none}}
 .page-nails .band.deep{background:linear-gradient(135deg,#4f2a5e,#3a1f47)}
 @media (max-width:900px){.nk-photo img{max-height:300px;object-fit:cover}}
+
+.nh-main{aspect-ratio:1087/1447}
+.nh-art{max-width:470px;justify-self:end}
+.nh-art{padding:0}.nh-main{transform:rotate(-1.5deg)}
+.nk-list li:first-child{grid-column:1/-1}

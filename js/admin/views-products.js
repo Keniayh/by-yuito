@@ -2,7 +2,10 @@
 window.Yuito = window.Yuito || {};
 (function (Y) {
   var el = Y.dom.el, A = Y.adminApi, U = Y.ui, F = Y.format, I = Y.imaging;
-  var root, cats = [], prods = [], q = '', filter = 'todos';
+  var root, cats = [], prods = [], q = '', filter = 'todos', scope = 'productos', NAILS = 'yuito-nails';
+  function catOf(p) { return cats.filter(function (c) { return c.id === p.category_id; })[0]; }
+  function isNails(p) { var c = catOf(p); return !!(c && c.slug === NAILS); }
+  function nailsCat() { return cats.filter(function (c) { return c.slug === NAILS; })[0]; }
 
   function thumb(p) {
     var box = el('div', { class: 'thumb' });
@@ -54,24 +57,40 @@ window.Yuito = window.Yuito || {};
   function renderList() {
     var list = root.querySelector('#plist'), empty = root.querySelector('#pempty'); Y.dom.clear(list);
     var shown = prods.filter(function (p) {
+      if ((scope === 'nails') !== isNails(p)) return false;
       if (filter === 'publicado' && p.status !== 'publicado') return false; if (filter === 'oculto' && p.status !== 'oculto') return false;
       if (filter === 'agotado' && p.availability !== 'agotado') return false;
       return !q || p.name.toLowerCase().indexOf(q) >= 0;
     });
     shown.forEach(function (p) { list.appendChild(row(p)); });
     empty.hidden = shown.length > 0;
-    empty.textContent = prods.length ? 'Ningún producto coincide con la búsqueda.' : 'Aún no hay productos. Cree uno nuevo o cargue el catálogo inicial desde la pestaña Respaldo.';
+    empty.textContent = scope === 'nails' ? (shown.length ? '' : 'Aún no hay diseños de uñas. Cree uno con «Nuevo diseño»; mientras tanto la página muestra «Diseño a su elección».') : prods.length ? 'Ningún producto coincide con la búsqueda.' : 'Aún no hay productos. Cree uno nuevo o cargue el catálogo inicial desde la pestaña Respaldo.';
   }
 
   function refresh() {
     var st = root.querySelector('#pstate'); st.hidden = false; st.textContent = 'Cargando productos…'; st.className = 'state';
-    return Promise.all([A.categories(), A.products()]).then(function (r) { cats = r[0]; prods = r[1]; st.hidden = true; renderList(); },
+    return Promise.all([A.categories(), A.products()]).then(function (r) { cats = r[0]; prods = r[1]; st.hidden = true;
+      if (scope === 'nails' && !nailsCat()) return needNailsCat(st);
+      renderList(); },
       function (e) { st.className = 'state errtxt'; st.textContent = e.message; });
+  }
+
+  // La sección Nails usa la categoría «yuito-nails»; si no existe, se ofrece crearla.
+  function needNailsCat(st) {
+    st.hidden = false; st.className = 'state'; st.textContent = 'Para cargar diseños de uñas primero se crea la categoría «Yüito Nails». No aparece en el catálogo de crochet.';
+    var b = el('button', { type: 'button', class: 'btn', text: 'Activar sección Nails' });
+    b.addEventListener('click', function () {
+      U.busy(b, true, 'Creando…');
+      A.saveCategory({ name: 'Yüito Nails', slug: NAILS, description: 'Uñas Press On', sort_order: 99 })
+        .then(function () { U.toast('Sección Nails activada.'); return refresh(); }, function (e) { U.busy(b, false); U.toast(e.message, 'error'); });
+    });
+    st.appendChild(el('p', {}, [b]));
   }
 
   /* ---------- Editor ---------- */
   function openEditor(p) {
     if (!cats.length) { U.toast('Primero cree al menos una categoría.', 'error'); return; }
+    if (scope === 'nails' && !nailsCat()) { U.toast('Primero active la sección Nails.', 'error'); return; }
     var d = document.getElementById('dlg-edit'); d.textContent = '';
     var isNew = !p;
     var imgs = (p ? p.product_images : []).map(function (i) { return { id: i.id, path: i.storage_path, url: A.imageUrl(i.storage_path), alt: i.alt || '' }; });
@@ -84,7 +103,8 @@ window.Yuito = window.Yuito || {};
     var desc = el('textarea', { id: 'e-desc', rows: 5, maxlength: 2000 }); desc.value = p ? p.description : ''; f['e-desc'] = desc;
     var descCount = el('p', { class: 'hint', text: desc.value.length + '/2000' }); desc.addEventListener('input', function () { descCount.textContent = desc.value.length + '/2000'; });
     var price = inp('e-price', 'text', { inputmode: 'numeric', autocomplete: 'off', placeholder: 'Vacío = «Consultar precio»' }); price.value = p && p.price_cop !== null ? String(p.price_cop) : '';
-    var catSel = sel('e-cat', cats.map(function (c) { return [c.id, c.name]; }), p ? p.category_id : cats[0].id);
+    var catList = cats.filter(function (c) { return (scope === 'nails') === (c.slug === NAILS); }); if (!catList.length) catList = cats;
+    var catSel = sel('e-cat', catList.map(function (c) { return [c.id, c.name]; }), p ? p.category_id : catList[0].id);
     var kind = sel('e-kind', [['pieza', 'Pieza física'], ['servicio', 'Servicio por encargo']], p ? p.kind : 'pieza');
     var status = sel('e-status', [['publicado', 'Publicado (visible en la tienda)'], ['oculto', 'Oculto (solo usted lo ve)']], p ? p.status : 'oculto');
     var avail = sel('e-avail', [['disponible', 'Disponible'], ['agotado', 'Agotado']], p ? p.availability : 'disponible');
@@ -92,7 +112,7 @@ window.Yuito = window.Yuito || {};
     var useColor = inp('e-usecolor', 'checkbox'); useColor.checked = !!(p && p.tile_color);
     var color = inp('e-color', 'color'); color.value = (p && p.tile_color) || '#cfe0f5'; color.disabled = !useColor.checked;
     useColor.addEventListener('change', function () { color.disabled = !useColor.checked; });
-    var mode = sel('e-mode', [['recorte', 'Pieza recortada sobre el color'], ['foto', 'Fotografía completa']], p ? p.image_mode : 'recorte');
+    var mode = sel('e-mode', [['recorte', 'Pieza recortada sobre el color'], ['foto', 'Fotografía completa']], p ? p.image_mode : (scope === 'nails' ? 'foto' : 'recorte'));
     var cta = inp('e-cta', 'text', { maxlength: 60, placeholder: 'Consultar disponibilidad' }); cta.value = p && p.cta_label || '';
     var wam = el('textarea', { id: 'e-wam', rows: 2, maxlength: 400, placeholder: 'Hola, quisiera información sobre …' }); wam.value = p && p.whatsapp_message || ''; f['e-wam'] = wam;
     var errBox = el('p', { class: 'err', role: 'alert', hidden: true });
@@ -250,19 +270,21 @@ window.Yuito = window.Yuito || {};
     d.showModal(); name.focus();
   }
 
-  Y.viewProducts = {
-    mount: function (host) {
+  function mountScoped(host, s) {
+      scope = s; q = ''; filter = 'todos'; var nails = s === 'nails';
       root = host; Y.dom.clear(host);
       var search = el('input', { type: 'search', id: 'psearch', placeholder: 'Buscar por nombre', 'aria-label': 'Buscar producto', autocomplete: 'off' });
       search.addEventListener('input', function () { q = search.value.trim().toLowerCase(); renderList(); });
       var fsel = el('select', { id: 'pfilter', 'aria-label': 'Filtrar por estado' }, [['todos', 'Todos'], ['publicado', 'Publicados'], ['oculto', 'Ocultos'], ['agotado', 'Agotados']].map(function (o) { return el('option', { value: o[0], text: o[1] }); }));
       fsel.addEventListener('change', function () { filter = fsel.value; renderList(); });
-      host.appendChild(el('div', { class: 'toolbar' }, [el('h2', { text: 'Productos' }), el('button', { type: 'button', class: 'btn', id: 'pnew', text: 'Nuevo producto', onclick: function () { openEditor(null); } })]));
+      host.appendChild(el('div', { class: 'toolbar' }, [el('h2', { text: nails ? 'Yüito Nails · diseños' : 'Productos' }), el('button', { type: 'button', class: 'btn', id: 'pnew', text: nails ? 'Nuevo diseño' : 'Nuevo producto', onclick: function () { openEditor(null); } })]));
       host.appendChild(el('div', { class: 'filters' }, [search, fsel]));
       host.appendChild(el('p', { id: 'pstate', class: 'state', role: 'status' }));
       host.appendChild(el('ul', { id: 'plist', class: 'plist' }));
       host.appendChild(el('p', { id: 'pempty', class: 'state', hidden: true }));
+      if (nails) host.appendChild(el('p', { class: 'hint', text: 'Cada diseño publicado aparece en la página de uñas (nails.html) para elegir. Forma, largo y talla los elige la clienta allá.' }));
       return refresh();
-    }
-  };
+  }
+  Y.viewProducts = { mount: function (host) { return mountScoped(host, 'productos'); } };
+  Y.viewNails = { mount: function (host) { return mountScoped(host, 'nails'); } };
 })(window.Yuito);
