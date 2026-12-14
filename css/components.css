@@ -331,3 +331,9 @@ html.in-nails #hook{opacity:0}
 .nk-photo img{aspect-ratio:1087/1447;object-fit:cover}
 .nk{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
 @media (max-width:900px){.nh-art{justify-self:center;max-width:360px;padding-left:52px}.nk-photo img{max-height:none}.nk-photo{max-width:420px;margin-inline:auto}}
+
+/* Diseños: 4 por fila en computador, 2 en celular (sin carrusel) */
+.nails-rail,.nails-rail:has(> .nd:only-child){display:grid;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;overflow:visible;scroll-snap-type:none;padding:6px 2px 10px;margin-inline:0}
+.nails-rail .nd{width:auto;min-width:0}
+@media (max-width:900px){.nails-rail,.nails-rail:has(> .nd:only-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.nails-rail,.nails-rail:has(> .nd:only-child){grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
