@@ -80,7 +80,7 @@
 @keyframes float{50%{transform:translateY(-12px) rotate(1.2deg)}}
 @keyframes draw{to{stroke-dashoffset:0}}
 
-#hook{position:fixed;left:0;top:0;z-index:99;pointer-events:none;transform-origin:11px 6px;will-change:transform;filter:drop-shadow(2px 4px 3px rgba(0,0,0,.3))}
+#hook{position:fixed;left:0;top:0;z-index:99;pointer-events:none;will-change:transform;filter:drop-shadow(1px 3px 3px rgba(80,40,50,.25))}
 #hook .handle{stroke:var(--deep)}
 
 /* Entradas suaves al desplazarse (solo con JavaScript y si se admite movimiento) */
@@ -296,3 +296,38 @@ html.in-nails #hook{opacity:0}
 .nh-art{max-width:470px;justify-self:end}
 .nh-art{padding:0}.nh-main{transform:rotate(-1.5deg)}
 .nk-list li:first-child{grid-column:1/-1}
+
+/* ===== Yüito Nails · paleta rosa empolvado y vino (combina con las tarjetas y el flyer) ===== */
+.nails{--wine:#6b2c3e;--berry:#a2546a;--rose:#f6e4e8;color:#3a2a2f;background:
+  radial-gradient(50% 40% at 90% 8%,rgba(236,190,202,.35) 0%,transparent 70%),
+  radial-gradient(40% 35% at 4% 85%,rgba(212,180,140,.16) 0%,transparent 70%),
+  linear-gradient(180deg,var(--bg) 0%,#fbf2f1 160px,#f8ecec 100%)}
+.nails-mark,.nh h1.nails-mark,.nails-page .nails-h2,.nk-list b,.np-list h3,.nf-list dt{color:#5a2234}
+.nails-mark em,.nh h1.nails-mark em{background:linear-gradient(100deg,#7d3248 0%,#b8657c 55%,#c9a66b 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nails .nails-btn{background:linear-gradient(135deg,#8a3f55 0%,#6b2c3e 60%,#52202f 100%);border-color:#6b2c3e;color:#fff}
+.nc{border-color:#e8c9d0;color:#6b2c3e;background:#fff}
+.nc[aria-pressed="true"]{background:linear-gradient(135deg,#8a3f55,#6b2c3e);border-color:#6b2c3e;color:#fff}
+.nd{border-color:#f0dde1}
+.nd[aria-checked="true"]{border-color:#a2546a;box-shadow:0 0 0 4px rgba(162,84,106,.16),0 14px 24px -16px rgba(58,42,47,.45)}
+.nd img,.nd-noimg{background:#f6e4e8}
+.nails-guide,.nails-more,.nk-list li,.np-list li,.nh-perks li,.nh-tag{border-color:#f0dde1}
+.nails-guide summary,.nails-more summary,.nails-h,.nails-set legend,.np-tip,.nh-perks li{color:#6b2c3e}
+.nh-tag{color:#8a3f55}
+.nh-perks .ic,.nails-more summary::after{color:#b8657c}
+.nk-list .ic,.np-list .ic{background:linear-gradient(135deg,#fbecef,#f4dbe1);color:#7d3248}
+.paso-n{background:linear-gradient(135deg,#e9c3cd,#c9a66b);-webkit-background-clip:text;background-clip:text}
+.nails-cta{box-shadow:0 10px 30px -14px rgba(90,34,52,.3)}
+.page-nails .band.deep{background:linear-gradient(135deg,#6b2c3e,#4e1f2d)}
+.promo-nails{color:#5a2234;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(110deg,#b8657c,#c9a66b,#b8657c) border-box;background-size:100% 100%,200% 100%}
+.pn-tag{background:linear-gradient(135deg,#8a3f55,#6b2c3e)}
+.pn-go{color:#a2546a}
+.nav .nav-new::after{background:#b8657c;box-shadow:0 0 0 3px rgba(184,101,124,.2)}
+
+/* Portada: dos tarjetas montadas, ordenadas */
+.nh-art{position:relative;max-width:460px;width:100%;justify-self:end;padding:0 0 36px 64px}
+.nh-art img{border-radius:20px;box-shadow:0 26px 50px -30px rgba(58,30,40,.55)}
+.nh-main{width:100%;height:auto;aspect-ratio:700/975;object-fit:cover;transform:rotate(2deg)}
+.nh-sub{position:absolute;left:0;bottom:0;width:46%;height:auto;aspect-ratio:602/830;object-fit:cover;border:5px solid #fff;transform:rotate(-5deg)}
+.nk-photo img{aspect-ratio:1087/1447;object-fit:cover}
+.nk{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+@media (max-width:900px){.nh-art{justify-self:center;max-width:360px;padding-left:52px}.nk-photo img{max-height:none}.nk-photo{max-width:420px;margin-inline:auto}}
