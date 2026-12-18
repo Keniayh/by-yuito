@@ -93,3 +93,6 @@ body.admin{background:var(--bg)}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
 .segb{min-height:44px;padding:6px 12px;border-radius:999px;border:2px solid var(--line);background:var(--bg);font-weight:700;font-size:.9rem;cursor:pointer}
 .segb[aria-pressed="true"]{background:var(--deep);border-color:var(--deep);color:var(--on-deep)}
+
+/* Medidor de uñas incrustado */
+.medidor-frame{display:block;width:100%;height:calc(100dvh - 190px);min-height:560px;border:1px solid var(--line);border-radius:12px;background:#f5f5f5}
