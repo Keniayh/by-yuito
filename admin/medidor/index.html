@@ -2,97 +2,154 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4a2c1a">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
 <title>Medidor de tallas Yüito Nails</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Josefin+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f5f5f5,#1e1612);--card:light-dark(#ffffff,#2e221c);--ink:light-dark(#3a2418,#f3e6d2);--soft:light-dark(#7b5a44,#cdb49a);--wine:light-dark(#6d1f2f,#e7a3b1);--yel:#e9b824;--brown:#4a2c1a;--line:light-dark(#e2e2e2,#4a3226);--well:light-dark(#ebebeb,#17100c)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#f5f5f5;--card:#fff;--ink:#3a2418;--soft:#7b5a44;--wine:#6d1f2f;--wine-d:#45101c;--wine-l:#f6e8eb;--yel:#e9b824;--yel-l:#fdf2cc;--brown:#4a2c1a;--brown-d:#2a170c;--line:#e7e0db;--well:#ededed;--ease:cubic-bezier(.22,.9,.3,1);--spring:cubic-bezier(.34,1.56,.64,1)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Josefin Sans",system-ui,sans-serif;overflow-x:clip}
-button,select,input{font:inherit}
-button{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--wine);background:transparent;color:var(--wine);font-weight:700;cursor:pointer}
-button.on{background:var(--wine);color:light-dark(#fff,#22150e)}
-button.main{background:var(--yel);border-color:var(--yel);color:#3a2418}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,button,label.file,.caja span{font-family:Fredoka,Nunito,sans-serif}
+button,select,input{font-size:16px}
+button{--sh:var(--wine);min-height:44px;padding:0 16px;margin-bottom:3px;border-radius:14px;border:2px solid var(--wine);background:#fff;color:var(--wine);font-weight:600;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;box-shadow:0 3px 0 var(--sh);transition:transform .15s var(--ease),box-shadow .15s var(--ease),background-color .2s,color .2s,border-color .2s}
+@media(hover:hover){button:hover{transform:translateY(-1px);box-shadow:0 4px 0 var(--sh)}}
+button:active{transform:translateY(3px)!important;box-shadow:0 0 0 var(--sh)!important;transition-duration:.06s}
+button.on{--sh:var(--wine-d);background:var(--wine);color:#fff}
+button.main{--sh:var(--brown);background:var(--yel);border-color:var(--brown);color:var(--brown)}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+select,input[type=number],input[type=text]{min-height:44px;border-radius:12px;border:2px solid var(--line);background:#fff;color:var(--ink);padding:0 12px;font-family:Nunito,sans-serif;transition:border-color .2s}
+select:focus,input:focus{border-color:var(--yel)}
+input[type=range]{width:100%;accent-color:var(--wine);min-height:32px}
 
-<style>
-.top{background:var(--brown);color:#f5f5f5}
-.top div{max-width:1240px;margin:auto;padding:18px 16px 14px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
-.top h1{margin:0;font-size:clamp(32px,6vw,48px);line-height:1.05}
-.top h1 b{font-family:"Great Vibes",cursive;font-weight:400;color:var(--yel);font-size:1.15em;margin-left:6px}
-.top p{margin:0;color:#e9dcd0}
-nav{max-width:1240px;margin:12px auto 0;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap}
-</style>
-<header class="top"><div><h1>Yüito<b>Nails</b></h1><p>Medidor de tallas con moneda</p></div></header>
-<nav><button id="tab1">1 · Tips</button><button id="tab2" class="on">2 · Mano</button><button id="tab3">3 · Imprimir</button></nav>
+/* encabezado */
+.top{background:var(--brown);color:#f5f5f5;position:relative}
+.top::after{content:"";position:absolute;left:10px;right:10px;bottom:7px;border-bottom:2px dashed rgba(233,184,36,.5)}
+.top .wrap{max-width:1240px;margin:auto;padding:16px 16px 22px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.logo{margin:0;display:flex;align-items:center;gap:10px;font-weight:600;font-size:clamp(30px,6vw,42px);line-height:1;text-shadow:2px 2px 0 var(--wine)}
+.logo svg{width:.8em;height:1.05em;flex:none;animation:swing 3.2s ease-in-out infinite;transform-origin:50% 90%}
+.logo span{font-size:.5em;font-weight:600;background:var(--yel);color:var(--brown);text-shadow:none;padding:6px 12px 5px;border-radius:999px;display:inline-block;transform:rotate(-2deg)}
+@keyframes swing{50%{transform:rotate(8deg)}}
+.top p{margin:0;color:#ead9c7;font-size:15px}
 
-<style>
-main{max-width:1240px;margin:auto;padding:12px 16px 40px}
-.panel{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px}
-@media(max-width:900px){.panel{grid-template-columns:minmax(0,1fr)}}
-.stage{background:var(--card);border-radius:20px;padding:10px;position:relative;align-self:start}
-.empty{white-space:nowrap;position:absolute;left:50%;top:calc(10px + min(32vh,310px));transform:translate(-50%,-50%);box-shadow:0 4px 16px rgba(58,36,24,.25)}
-@media(max-width:600px){canvas.view{height:58vh}.empty{top:calc(10px + 29vh)}nav button{padding:0 12px;font-size:15px}}
+/* pestañas */
+.tabs{max-width:1240px;margin:14px auto 0;padding:0 16px;display:flex;gap:8px}
+.tabs button{display:inline-flex;align-items:center;gap:8px}
+.tabs i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--yel-l);color:var(--brown);font-size:13px;transition:transform .3s var(--spring),background-color .2s}
+.tabs button.on i{background:var(--yel);transform:scale(1.12)}
+@media(max-width:700px){
+  .tabs{position:fixed;z-index:30;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));margin:0;padding:6px;gap:4px;background:var(--brown);border-radius:20px;box-shadow:0 4px 0 var(--brown-d)}
+  .tabs button{flex:1;flex-direction:column;justify-content:center;gap:2px;min-height:56px;margin:0;padding:0 4px;border:0;border-radius:15px;background:transparent;color:#f1e4d6;box-shadow:none;font-size:14px}
+  .tabs button.on{background:var(--yel);color:var(--brown)}
+  .tabs button.on i{background:#fff}
+  body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+}
+
+/* paneles */
+main{max-width:1240px;margin:auto;padding:14px 16px 40px}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:16px;align-items:start}
+.panel:not([hidden]) .stage{animation:fadeUp .4s var(--ease) both}
+.panel:not([hidden]) .side>.box{animation:fadeUp .45s var(--ease) both}
+.side>.box:nth-child(2){animation-delay:.04s}.side>.box:nth-child(3){animation-delay:.08s}.side>.box:nth-child(4){animation-delay:.12s}.side>.box:nth-child(5){animation-delay:.16s}.side>.box:nth-child(n+6){animation-delay:.2s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}}
+.stage{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:10px;position:relative}
 canvas.view{display:block;width:100%;height:min(64vh,620px);border-radius:14px;background:var(--well);touch-action:none;cursor:crosshair}
+.empty{position:absolute;left:50%;top:calc(10px + min(32vh,310px));transform:translate(-50%,-50%);white-space:nowrap;animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,calc(-50% - 6px))}}
 .hint{margin:8px 4px 0;color:var(--soft);font-size:14px}
+@media(min-width:901px){#p1 .stage,#p2 .stage{position:sticky;top:12px}}
+@media(max-width:900px){
+  .panel{grid-template-columns:minmax(0,1fr)}
+  #p1 .stage,#p2 .stage{position:sticky;top:0;z-index:10;margin:-14px -16px 0;border-width:0 0 2px;border-radius:0 0 20px 20px;padding:8px}
+  #p1 canvas.view,#p2 canvas.view{height:42vh}
+  #p1 .hint,#p2 .hint{display:none}
+  .empty{top:calc(8px + 21vh)}
+}
 .side{display:flex;flex-direction:column;gap:12px}
-.box{background:var(--card);border-radius:20px;padding:14px}
-.box h2{margin:0 0 8px;font-size:18px;color:var(--wine)}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;position:relative}
+.box::before{content:"";position:absolute;inset:5px;border:1.5px dashed rgba(109,31,47,.17);border-radius:13px;pointer-events:none}
+.box h2{margin:0 0 10px;font-size:18px;font-weight:600;color:var(--wine);display:flex;align-items:center;gap:9px}
+.box h2::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--yel);transform:rotate(45deg);flex:none}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-label.file{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:var(--wine);color:light-dark(#fff,#22150e);font-weight:700;cursor:pointer}
+label.file{--sh:var(--wine-d);display:inline-flex;align-items:center;min-height:44px;padding:0 16px;margin-bottom:3px;border-radius:14px;background:var(--wine);color:#fff;font-weight:600;cursor:pointer;box-shadow:0 3px 0 var(--sh);transition:transform .15s var(--ease),box-shadow .15s var(--ease)}
+label.file:active{transform:translateY(3px);box-shadow:0 0 0 var(--sh)}
+label.file.empty:active{transform:translate(-50%,-50%)}
 label.file input{position:absolute;opacity:0;width:1px;height:1px}
-select,input[type=number],input[type=text]{min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px;font-size:16px}
 .stat{font-size:14px;color:var(--soft);margin:6px 0 0}
 .stat b{color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{min-width:44px;padding:0 10px}
-input[type=range]{width:100%;accent-color:var(--wine);min-height:32px}
-.msg{font-size:14px;color:var(--wine);min-height:1.2em;margin:6px 0 0}
+.msg{font-size:14px;font-weight:600;color:var(--wine);min-height:1.2em;margin:6px 0 0}
+.msg.flash{animation:fadeUp .3s var(--ease)}
 .nails{display:flex;flex-direction:column;gap:6px;margin-top:8px}
-.nails>button{text-align:left;border-radius:12px;border-color:var(--line);color:var(--ink);font-weight:400;padding:6px 12px}
-.nails>button.on{border-color:var(--yel);background:light-dark(#fff6d6,#3d2c12)}
+.nails>button{--sh:var(--line);text-align:left;border-color:var(--line);color:var(--ink);font-family:Nunito,sans-serif;font-weight:600;padding:6px 12px}
+.nails>button.on{--sh:var(--yel);border-color:var(--yel);background:var(--yel-l)}
 .nails b{color:var(--wine)}
 .check{display:flex;gap:8px;align-items:center;min-height:44px;font-size:15px}
 .check input{width:22px;height:22px;accent-color:var(--wine)}
 #outWrap{margin-top:12px}
 #outWrap img{width:100%;border-radius:14px}
-</style>
 
-<style>
-.caja{background:var(--brown);border-radius:18px;padding:10px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-.caja button{min-height:88px;padding:4px 2px;border-radius:10px;border:2px solid #6b4226;background:#f5f5f5;color:#3a2418;display:flex;flex-direction:column;align-items:center;justify-content:space-between;font-weight:700}
-.caja button img{height:52px;max-width:100%;object-fit:contain}
+/* fotos de tips */
+.fotos{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 6px;margin-top:10px;scroll-snap-type:x proximity}
+.fotos:empty{display:none}
+.fotos button{--sh:var(--line);flex:0 0 auto;width:74px;height:94px;min-height:0;padding:3px;border-radius:12px;border-color:var(--line);color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:2px;scroll-snap-align:start;animation:pop .4s var(--spring) both}
+.fotos button img{width:100%;height:58px;object-fit:cover;border-radius:8px}
+.fotos button small{font:700 11px Nunito,sans-serif}
+.fotos button small.ok{color:#2f6e38}
+.fotos button.on{--sh:var(--wine);border-color:var(--wine);background:var(--wine-l);color:var(--wine)}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+
+/* cajita */
+.caja{background:var(--brown);border-radius:16px;padding:10px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;position:relative}
+.caja::before{content:"";position:absolute;inset:4px;border:1.5px dashed rgba(233,184,36,.45);border-radius:12px;pointer-events:none}
+.caja button{--sh:var(--brown-d);position:relative;min-height:88px;padding:4px 2px;border-radius:10px;border:2px solid #6b4226;background:#f5f5f5;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.caja button img{height:50px;max-width:100%;object-fit:contain;transition:transform .35s var(--spring)}
+@media(hover:hover){.caja button:hover img{transform:translateY(-3px) rotate(-5deg)}}
 .caja button span{font-size:15px}
-.caja button small{font-size:12px;font-weight:400;color:#7b5a44}
-.caja button.vacia{background:#d9d9d9;opacity:.55}
-.caja button.a{border-color:var(--yel);box-shadow:0 0 0 3px var(--yel) inset}
-.caja button.b{border-color:#6d1f2f;box-shadow:0 0 0 3px #6d1f2f inset}
+.caja button small{font:400 12px Nunito,sans-serif;color:var(--soft)}
+.caja button.vacia{background:#d9d4d0;opacity:.6}
+.caja button.a{border-color:var(--yel);background:var(--yel-l);animation:glow 1.8s ease-in-out infinite}
+.caja button.b{border-color:var(--wine);background:var(--wine-l)}
+.caja button.nuevo{animation:pop .5s var(--spring)}
+@keyframes glow{50%{box-shadow:0 3px 0 var(--sh),0 0 0 4px rgba(233,184,36,.55)}}
+@media(max-width:380px){.caja{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .leyenda{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-top:8px}
 .leyenda i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+
+/* imprimir */
+#printWrap{background:var(--well);border-radius:14px;padding:14px;display:flex;justify-content:center;overflow:auto;max-height:72vh}
+#pc{background:#fff;box-shadow:0 3px 0 rgba(42,23,12,.18);max-width:100%;height:auto;animation:fadeUp .35s var(--ease)}
+.order{display:flex;flex-direction:column;gap:4px;font-size:14px}
+.order div{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1.5px dashed var(--line);padding:6px 0}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+</head>
+<body>
+
+<header class="top"><div class="wrap"><h1 class="logo"><svg viewBox="0 0 24 32" aria-hidden="true"><path d="M12 2.5C6.5 6.5 4 14 4 21.5 4 26.5 7.5 30 12 30s8-3.5 8-8.5C20 14 17.5 6.5 12 2.5z" fill="#e9b824" stroke="#f5f5f5" stroke-width="1.6"/><path d="M8 20c0-5 1.3-9.5 4-13" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".75"/></svg>Yüito <span>Nails</span></h1><p>Medidor de tallas a escala real con moneda</p></div></header>
+<nav class="tabs" aria-label="Pasos"><button id="tab1"><i>1</i>Tips</button><button id="tab2" class="on"><i>2</i>Mano</button><button id="tab3"><i>3</i>Imprimir</button></nav>
+
+
 
 <main>
 
 <section id="p1" class="panel" hidden>
   <div class="stage">
     <canvas id="c1" class="view"></canvas>
-    <label class="file empty" id="e1">Subir foto de los tips<input id="f1b" type="file" accept="image/*"></label>
-    <p class="hint">Sube la foto de los tips con la moneda al lado. Zoom con dos dedos o la rueda del mouse; arrastrando el fondo mueves la foto.</p>
+    <label class="file empty" id="e1">Subir fotos de los tips<input id="f1b" type="file" accept="image/*" multiple></label>
+    <p class="hint">Sube una foto con todos los tips o una foto por tip, siempre con la moneda al lado. Zoom con dos dedos o la rueda del mouse; arrastrando el fondo mueves la foto.</p>
   </div>
   <div class="side">
     <div class="box">
       <h2>Foto de los tips</h2>
       <div class="row">
-        <label class="file">Subir foto<input id="f1" type="file" accept="image/*"></label>
+        <label class="file">Subir fotos<input id="f1" type="file" accept="image/*" multiple></label>
         <select id="coin1" aria-label="Moneda de la foto de tips">
           <option value="22.4">$200 nueva · 22,40 mm</option>
           <option value="26.7">$1.000 · 26,70 mm</option>
@@ -100,8 +157,10 @@ input[type=range]{width:100%;accent-color:var(--wine);min-height:32px}
         </select>
         <input id="coin1mm" type="number" step="0.01" min="5" max="60" placeholder="mm" aria-label="Diámetro de la moneda en mm" hidden>
       </div>
-      <div class="row" style="margin-top:10px"><button id="m1coin">Marcar moneda</button><button id="fit1">Ajustar al borde</button></div>
+      <div class="fotos" id="fotos1"></div>
+      <div class="row" style="margin-top:10px"><button id="m1coin">Marcar moneda</button><button id="fit1">Ajustar al borde</button><button id="rmFoto" hidden>Quitar foto</button></div>
       <p class="stat" id="s1"></p>
+      <p class="stat">Puedes subir varias fotos (por ejemplo una por tip). Cada foto necesita su moneda marcada, porque cada una se toma a otra distancia.</p>
     </div>
     <div class="box">
       <h2>Recortar un tip</h2>
@@ -190,7 +249,7 @@ input[type=range]{width:100%;accent-color:var(--wine);min-height:32px}
         <select id="side" aria-label="Mano de la foto"><option value="Mano derecha">Mano derecha</option><option value="Mano izquierda">Mano izquierda</option></select>
         <button id="addHand" class="main">Agregar al pedido</button>
       </div>
-      <p class="stat">Guarda los tips puestos en uñas con nombre de dedo. Si el pulgar está en otra foto, súbela y agrégala a la misma mano.</p>
+      <p class="stat">Guarda todas las uñas marcadas, tengan tip o no, y la foto de la mano a tamaño real. Si el pulgar está en otra foto, súbela y agrégala a la misma mano.</p>
       <p class="msg" id="msgAdd"></p>
     </div>
     <div class="box">
@@ -201,22 +260,24 @@ input[type=range]{width:100%;accent-color:var(--wine);min-height:32px}
   </div>
 </section>
 
-<style>
-#printWrap{background:var(--well);border-radius:14px;padding:12px;display:flex;justify-content:center;overflow:auto;max-height:72vh}
-#pc{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.15);max-width:100%;height:auto}
-.order{display:flex;flex-direction:column;gap:4px;font-size:14px}
-.order div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:6px 0}
-</style>
 <section id="p3" class="panel" hidden>
   <div class="stage">
     <div id="printWrap"><canvas id="pc"></canvas></div>
-    <p class="hint">Vista previa en blanco y negro a tamaño real. En la app de la impresora elige el mismo ancho de papel y "ajustar al ancho"; luego mide la regla de 20 mm del final para comprobar la escala.</p>
+    <p class="hint">Vista previa en blanco y negro a tamaño real. Los dedos llevan una regla en mm al lado para medir a mano. Si la mano no cabe en el ancho del papel, sale por partes con marcas cada 10 mm para unirlas. En la app de la impresora elige el mismo ancho de papel y "ajustar al ancho"; luego mide la regla de 20 mm del final para comprobar la escala.</p>
   </div>
   <div class="side">
     <div class="box">
       <h2>Datos</h2>
       <label class="stat" for="client">Nombre de la clienta</label>
       <input id="client" type="text" style="width:100%" placeholder="Nombre">
+      <label class="stat" for="pmode" style="display:block;margin-top:8px">Qué imprimir</label>
+      <select id="pmode" style="width:100%">
+        <option value="dedo">Dedos reales, cada uno aparte (sin tips)</option>
+        <option value="mano">Mano real completa (por partes)</option>
+        <option value="foto">Uña real con el tip encima</option>
+        <option value="linea">Solo el contorno del tip</option>
+      </select>
+      <label class="check"><input type="checkbox" id="olPrint" checked> Marcar el borde de la uña (punteado)</label>
       <label class="stat" for="paper" style="display:block;margin-top:8px">Ancho que imprime tu impresora</label>
       <select id="paper" style="width:100%">
         <option value="48">48 mm (rollo de 58 mm)</option>
@@ -448,7 +509,8 @@ function bindPointers(V, h) {
 /* ---------- estado ---------- */
 const S = {
   tips: {},
-  t: { img: null, P: null, coin: null, mode: 'coin', pts: [], size: null },
+  t: { img: null, P: null, coin: null, mode: 'coin', pts: [], size: null, coinSel: '22.4', coinOther: '' }, tPhotos: [], nuevo: null,
+  manos: { 'Mano derecha': {}, 'Mano izquierda': {} },
   h: { img: null, P: null, coin: null, mode: 'move', dir: 0, nails: [], nsel: -1, drawing: null, placed: [], sel: -1 },
   shape: 'original', ext: 10,
   order: { 'Mano derecha': {}, 'Mano izquierda': {} }
@@ -462,32 +524,36 @@ const local = {                                    // cajita en este navegador c
 };
 
 const coinMm = n => $('coin' + n).value === 'other' ? parseFloat($('coin' + n + 'mm').value) : parseFloat($('coin' + n).value);
-['1', '2'].forEach(n => { $('coin' + n).addEventListener('change', () => { $('coin' + n + 'mm').hidden = $('coin' + n).value !== 'other'; upd() }); $('coin' + n + 'mm').addEventListener('input', upd) });
+['1', '2'].forEach(n => {
+  const keep = () => { if (n === '1') { S.t.coinSel = $('coin1').value; S.t.coinOther = $('coin1mm').value } };
+  $('coin' + n).addEventListener('change', () => { $('coin' + n + 'mm').hidden = $('coin' + n).value !== 'other'; keep(); upd() });
+  $('coin' + n + 'mm').addEventListener('input', () => { keep(); upd() });
+});
 const mmT = () => S.t.coin && coinMm(1) > 0 ? coinMm(1) / (2 * S.t.coin.r) : null;
 const mmH = () => S.h.coin && coinMm(2) > 0 ? coinMm(2) / (2 * S.h.coin.r) : null;
 function upd() {
-  $('s1').innerHTML = S.t.coin ? `Moneda: <b>${fmt(2 * S.t.coin.r)} px</b> = ${fmt(coinMm(1), 2)} mm → <b>${fmt(mmT(), 5)} mm por píxel</b>` : 'Toca la moneda para poner el círculo; el punto amarillo cambia el tamaño.';
-  $('s2').innerHTML = S.h.coin ? `Moneda: <b>${fmt(2 * S.h.coin.r)} px</b> = ${fmt(coinMm(2), 2)} mm → <b>${fmt(mmH(), 5)} mm por píxel</b>` : 'Primero marca la moneda de esta foto.';
+  $('s1').innerHTML = S.t.coin ? `Moneda: <b>${fmt(2 * S.t.coin.r)} px</b> = ${fmt(coinMm(1), 2)} mm → <b>${fmt(mmT(), 5)} mm por píxel</b>. La línea roja va justo sobre el borde del metal, sin contar la sombra.` : 'Toca la moneda para poner el círculo; el punto amarillo cambia el tamaño.';
+  $('s2').innerHTML = S.h.coin ? `Moneda: <b>${fmt(2 * S.h.coin.r)} px</b> = ${fmt(coinMm(2), 2)} mm → <b>${fmt(mmH(), 5)} mm por píxel</b>. La línea roja va justo sobre el borde del metal, sin contar la sombra.` : 'Primero marca la moneda de esta foto.';
+  if (S.t.img && !!S.t.coin !== S.t.hadCoin) { S.t.hadCoin = !!S.t.coin; renderFotos() }
   renderNails(); renderCajas(); V1.render(); V2.render(); lenCheck();
 }
 function drawCoin(ctx, V, coin, active) {
   if (!coin) return;
-  ctx.lineWidth = 3.5 / V.s; ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.beginPath(); ctx.arc(coin.x, coin.y, coin.r, 0, 7); ctx.stroke();
-  ctx.lineWidth = 1.6 / V.s; ctx.strokeStyle = WINE; ctx.stroke();
+  ctx.lineWidth = 1 / V.s; ctx.strokeStyle = '#ff1a2e'; ctx.beginPath(); ctx.arc(coin.x, coin.y, coin.r, 0, 7); ctx.stroke();   // línea fina: su centro es el diámetro que se usa
   if (active) {
-    ctx.fillStyle = YEL; ctx.beginPath(); ctx.arc(coin.x + coin.r, coin.y, 10 / V.s, 0, 7); ctx.fill(); ctx.lineWidth = 2 / V.s; ctx.strokeStyle = BROWN; ctx.stroke();
-    ctx.fillStyle = WINE; ctx.beginPath(); ctx.arc(coin.x, coin.y, 4 / V.s, 0, 7); ctx.fill();
+    ctx.fillStyle = YEL; ctx.beginPath(); ctx.arc(coin.x + coin.r + 16 / V.s, coin.y, 9 / V.s, 0, 7); ctx.fill(); ctx.lineWidth = 1.5 / V.s; ctx.strokeStyle = BROWN; ctx.stroke();
+    ctx.fillStyle = '#ff1a2e'; ctx.beginPath(); ctx.arc(coin.x, coin.y, 2.5 / V.s, 0, 7); ctx.fill();
   }
 }
 function coinGrab(st, ip, V) {
   if (!st.coin) { st.coin = { x: ip.x, y: ip.y, r: Math.min(st.img.naturalWidth, st.img.naturalHeight) * 0.1 }; upd(); return { k: 'cm' } }
   const c = st.coin;
-  if (Math.hypot(ip.x - (c.x + c.r), ip.y - c.y) * V.s < 24) return { k: 'cr' };
+  if (Math.hypot(ip.x - (c.x + c.r + 16 / V.s), ip.y - c.y) * V.s < 24) return { k: 'cr', s: V.s };
   if (Math.hypot(ip.x - c.x, ip.y - c.y) < c.r) return { k: 'cm' };
   return null;
 }
 function coinMove(st, g, ip, last) {
-  if (g.k === 'cm') { st.coin.x += ip.x - last.x; st.coin.y += ip.y - last.y } else st.coin.r = Math.max(5, Math.hypot(ip.x - st.coin.x, ip.y - st.coin.y));
+  if (g.k === 'cm') { st.coin.x += ip.x - last.x; st.coin.y += ip.y - last.y } else st.coin.r = Math.max(5, Math.hypot(ip.x - st.coin.x, ip.y - st.coin.y) - 16 / (g.s || 1));
   upd();
 }
 function drawCurve(ctx, V, ctrl, color, showPts) {
@@ -531,7 +597,31 @@ $('undo1').onclick = () => { S.t.pts.pop(); V1.render() };
 $('clear1').onclick = () => { S.t.pts = []; V1.render() };
 $('sizes').innerHTML = SIZES.map(s => `<button data-s="${s}">${s}</button>`).join('');
 $('sizes').onclick = e => { const b = e.target.closest('button'); if (!b) return; S.t.size = +b.dataset.s; [...$('sizes').children].forEach(x => x.classList.toggle('on', x === b)) };
-$('f1').onchange = $('f1b').onchange = async e => { const f = e.target.files[0]; if (!f) return; $('e1').hidden = true; S.t.img = await loadImg(f); S.t.P = null; S.t.coin = null; S.t.pts = []; V1.img = S.t.img; V1.fit(); mode1('coin'); upd() };
+$('f1').onchange = $('f1b').onchange = async e => {
+  const files = [...e.target.files]; e.target.value = ''; if (!files.length) return;
+  const first = S.tPhotos.length;
+  for (const f of files) { try { S.tPhotos.push({ img: await loadImg(f), P: null, coin: null, mode: 'coin', pts: [], size: null, coinSel: $('coin1').value, coinOther: $('coin1mm').value }) } catch (err) { } }
+  if (S.tPhotos.length === first) return $('msg1').textContent = 'No pude abrir esa foto.';
+  $('e1').hidden = true; usePhoto(first);
+  $('msg1').textContent = S.tPhotos.length - first > 1 ? `${S.tPhotos.length - first} fotos cargadas. Marca la moneda en cada una.` : 'Toca la moneda para marcarla.';
+};
+function usePhoto(i) {
+  const ph = S.tPhotos[i]; if (!ph) return; S.t = ph;
+  $('coin1').value = ph.coinSel; $('coin1mm').value = ph.coinOther || ''; $('coin1mm').hidden = ph.coinSel !== 'other';
+  [...$('sizes').children].forEach(b => b.classList.toggle('on', +b.dataset.s === ph.size));
+  V1.img = ph.img; V1.fit(); mode1(ph.mode); renderFotos(); upd();
+}
+function renderFotos() {
+  $('fotos1').innerHTML = S.tPhotos.map((p, i) => `<button data-i="${i}" class="${p === S.t ? 'on' : ''}" aria-label="Foto ${i + 1}"><img src="${p.img.src}" alt=""><small class="${p.coin ? 'ok' : ''}">${p.coin ? '✓ moneda' : 'Foto ' + (i + 1)}</small></button>`).join('');
+  $('rmFoto').hidden = !S.tPhotos.length;
+}
+$('fotos1').onclick = e => { const b = e.target.closest('button'); if (b) usePhoto(+b.dataset.i) };
+$('rmFoto').onclick = () => {
+  const i = S.tPhotos.indexOf(S.t); if (i < 0) return; S.tPhotos.splice(i, 1);
+  if (S.tPhotos.length) return usePhoto(Math.min(i, S.tPhotos.length - 1));
+  S.t = { img: null, P: null, coin: null, mode: 'coin', pts: [], size: null, coinSel: $('coin1').value, coinOther: '' };
+  V1.img = null; $('e1').hidden = false; renderFotos(); upd();
+};
 $('fit1').onclick = () => autoFit(S.t, t => $('msg1').textContent = t);
 
 $('save1').onclick = async () => {
@@ -562,7 +652,7 @@ $('save1').onclick = async () => {
   S.h.placed.forEach(p => { if (p.tip === old) p.tip = t });
   S.t.pts = []; S.t.size = null; [...$('sizes').children].forEach(b => b.classList.remove('on'));
   $('msg1').textContent = `Tip número ${t.size} guardado en la cajita · ${fmt(t.widthMm)} mm de ancho, ${fmt(t.lengthMm)} mm de largo.` + note;
-  renderCajas(); V1.render(); V2.render();
+  S.nuevo = t.size; renderCajas(); S.nuevo = null; V1.render(); V2.render();
 };
 function hydrate(t) {
   t.polyP = t.poly.map(p => ({ x: p[0], y: p[1] })); t.baseP = { x: t.base[0], y: t.base[1] }; t.pointP = { x: t.point[0], y: t.point[1] };
@@ -635,7 +725,7 @@ function suggestion() {
 }
 function renderCajas() {
   const sg = suggestion();
-  const cell = s => { const t = S.tips[s]; const cls = !t ? 'vacia' : s === sg.a ? 'a' : s === sg.b ? 'b' : '';
+  const cell = s => { const t = S.tips[s]; const cls = (!t ? 'vacia' : s === sg.a ? 'a' : s === sg.b ? 'b' : '') + (s === S.nuevo ? ' nuevo' : '');
     return `<button class="${cls}" data-s="${s}" aria-label="Tip número ${s}"><span>${s}</span>${t ? `<img src="${t.url}" alt=""><small>${fmt(t.widthMm)} mm</small>` : '<small>vacío</small>'}</button>` };
   const html = SIZES.map(cell).join('');
   $('caja1').innerHTML = html; $('caja2').innerHTML = html;
@@ -690,13 +780,13 @@ const inv = (M, q) => { const det = M.a * M.d - M.b * M.c, x = q.x - M.e, y = q.
 
 function label(ctx, k, at, l1, l2, dark) {
   ctx.save(); const f1 = 15 * k, f2 = 12 * k;
-  ctx.font = `700 ${f1}px "Josefin Sans",sans-serif`; const w1 = ctx.measureText(l1).width;
-  ctx.font = `400 ${f2}px "Josefin Sans",sans-serif`; const w2 = ctx.measureText(l2).width;
+  ctx.font = `700 ${f1}px Nunito,sans-serif`; const w1 = ctx.measureText(l1).width;
+  ctx.font = `400 ${f2}px Nunito,sans-serif`; const w2 = ctx.measureText(l2).width;
   const w = Math.max(w1, w2) + 16 * k, h = f1 + f2 + 14 * k, x = at.x + 14 * k, y = at.y - h / 2;
   ctx.fillStyle = dark ? BROWN : CREAM; ctx.beginPath(); ctx.roundRect(x, y, w, h, 8 * k); ctx.fill();
   ctx.textBaseline = 'top';
-  ctx.fillStyle = dark ? YEL : WINE; ctx.font = `700 ${f1}px "Josefin Sans",sans-serif`; ctx.fillText(l1, x + 8 * k, y + 5 * k);
-  ctx.fillStyle = dark ? '#f5f5f5' : '#6b4a36'; ctx.font = `400 ${f2}px "Josefin Sans",sans-serif`; ctx.fillText(l2, x + 8 * k, y + 7 * k + f1);
+  ctx.fillStyle = dark ? YEL : WINE; ctx.font = `700 ${f1}px Nunito,sans-serif`; ctx.fillText(l1, x + 8 * k, y + 5 * k);
+  ctx.fillStyle = dark ? '#f5f5f5' : '#6b4a36'; ctx.font = `400 ${f2}px Nunito,sans-serif`; ctx.fillText(l2, x + 8 * k, y + 7 * k + f1);
   ctx.restore();
 }
 function drawHand(ctx, V, exp) {
@@ -784,7 +874,7 @@ $('nDel').onclick = () => { if (S.h.nsel < 0) return; const n = S.h.nails[S.h.ns
 $('fit2').onclick = () => autoFit(S.h, t => $('msg2').textContent = t);
 $('f2').onchange = $('f2b').onchange = async e => {
   const f = e.target.files[0]; if (!f) return; $('e2').hidden = true;
-  S.h.img = await loadImg(f); Object.assign(S.h, { P: null, coin: null, nails: [], nsel: -1, drawing: null, placed: [], sel: -1 });
+  S.h.img = await loadImg(f); Object.assign(S.h, { id: Date.now(), P: null, coin: null, nails: [], nsel: -1, drawing: null, placed: [], sel: -1 });
   V2.img = S.h.img; V2.fit(); mode2('coin'); upd(); syncSel();
 };
 function renderNails() {
@@ -843,74 +933,177 @@ $('export').onclick = async () => {
 };
 
 /* ---------- pedido ---------- */
+function makeCrop(p, withTip) {                // pedazo de la foto alrededor de la uña, derecho y a tamaño real, en grises
+  const m = mmH(), g = nailGeom(p.nail), cut = cutLen(p), t = p.tip;
+  const wMm = Math.max(t.widthMm, g.width * m) + 5, Lmm = cut ? Math.min(cut.Lmm, t.lengthMm) : t.lengthMm, hMm = Math.max(Lmm, g.length * m) + 5;
+  const c = document.createElement('canvas'); c.width = Math.round(wMm * PXMM); c.height = Math.round(hMm * PXMM);
+  const x = c.getContext('2d'), k = m * PXMM;
+  x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+  x.save(); x.translate(c.width / 2, c.height - 3 * PXMM); x.rotate(-Math.PI / 2 - p.angle); x.scale(k, k); x.translate(-p.x, -p.y);
+  x.imageSmoothingQuality = 'high'; x.drawImage(S.h.img, 0, 0);
+  x.restore();
+  const id = x.getImageData(0, 0, c.width, c.height), a = id.data;   // grises con un poco más de contraste
+  for (let i = 0; i < a.length; i += 4) { let v = 0.299 * a[i] + 0.587 * a[i + 1] + 0.114 * a[i + 2]; v = Math.max(0, Math.min(255, (v - 128) * 1.25 + 140)); a[i] = a[i + 1] = a[i + 2] = v }
+  x.putImageData(id, 0, 0);
+  x.save(); x.translate(c.width / 2, c.height - 3 * PXMM); x.rotate(-Math.PI / 2 - p.angle); x.scale(k, k); x.translate(-p.x, -p.y);
+  x.beginPath(); catmull(p.nail.ctrl).forEach((q, i) => i ? x.lineTo(q.x, q.y) : x.moveTo(q.x, q.y)); x.closePath();
+  x.setLineDash([0.8 * PXMM / k, 0.6 * PXMM / k]); x.lineWidth = 0.25 * PXMM / k; x.strokeStyle = '#000'; x.stroke(); x.setLineDash([]);
+  if (withTip) {
+    const M = tipMatrix(p), s2 = tipScale(t);
+    x.transform(M.a, M.b, M.c, M.d, M.e, M.f);
+    drawTipShape(x, t, cut, 'rgba(255,255,255,0.35)', 0.3 * PXMM / k / s2, '#000', 0);
+  }
+  x.restore();
+  return { canvas: c, wMm, hMm };
+}
+/* recortes de la foto real a 300 ppp, con los dedos hacia arriba */
+function realCrop(th, a0, a1, b0, b1, ruler) {     // a: a lo largo del dedo · b: de lado a lado (px de la foto)
+  const k = mmH() * PXMM, u = { x: Math.cos(th), y: Math.sin(th) }, n = { x: -u.y, y: u.x }, L = ruler ? 3.6 * PXMM : 0;
+  const c = document.createElement('canvas'); c.width = Math.round((b1 - b0) * k + L); c.height = Math.round((a1 - a0) * k);
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+  const T = [k * n.x, -k * u.x, k * n.y, -k * u.y, -k * b0 + L, k * a1];
+  x.setTransform(...T); x.imageSmoothingQuality = 'high'; x.drawImage(S.h.img, 0, 0); x.setTransform(1, 0, 0, 1, 0, 0);
+  const w = c.width - L, id = x.getImageData(L, 0, w || 1, c.height), d = id.data;   // grises con un poco más de contraste
+  for (let i = 0; i < d.length; i += 4) { let v = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]; v = Math.max(0, Math.min(255, (v - 128) * 1.25 + 140)); d[i] = d[i + 1] = d[i + 2] = v }
+  x.putImageData(id, L, 0);
+  if (ruler) {                                        // regla en mm al lado izquierdo, desde abajo
+    x.fillStyle = '#fff'; x.fillRect(0, 0, L, c.height);
+    x.strokeStyle = '#000'; x.fillStyle = '#000'; x.lineWidth = 0.12 * PXMM; x.beginPath();
+    x.moveTo(L - 0.2 * PXMM, 0); x.lineTo(L - 0.2 * PXMM, c.height);
+    for (let mm = 0; mm * PXMM <= c.height; mm++) { const y = c.height - mm * PXMM, len = mm % 10 ? (mm % 5 ? 0.9 : 1.5) : 2.2; x.moveTo(L - 0.2 * PXMM, y); x.lineTo(L - (0.2 + len) * PXMM, y) }
+    x.stroke(); x.font = `600 ${1.5 * PXMM}px Nunito,sans-serif`; x.textBaseline = 'middle';
+    for (let mm = 10; mm * PXMM <= c.height - PXMM; mm += 10) x.fillText(String(mm / 10), 0.1 * PXMM, c.height - mm * PXMM - 1.2 * PXMM);
+  }
+  const P = q => ({ x: T[0] * q.x + T[2] * q.y + T[4], y: T[1] * q.x + T[3] * q.y + T[5] });
+  return { canvas: c, wMm: c.width / PXMM, hMm: c.height / PXMM, P, u, n };
+}
+const projA = (q, u) => q.x * u.x + q.y * u.y;
+function cropFinger(nl) {                          // un dedo con su uña, a tamaño real, con regla en mm
+  const m = mmH(), th = nailAng(nl), u = { x: Math.cos(th), y: Math.sin(th) }, n = { x: -u.y, y: u.x }, cur = catmull(nl.ctrl);
+  const as = cur.map(q => projA(q, u)), bs = cur.map(q => projA(q, n));
+  const r = realCrop(th, Math.min(...as) - 14 / m, Math.max(...as) + 4 / m, Math.min(...bs) - 3.5 / m, Math.max(...bs) + 3.5 / m, true);
+  return { canvas: r.canvas, wMm: r.wMm, hMm: r.hMm, ol: [{ pts: cur.map(r.P) }] };
+}
+function cropHand() {                              // toda la zona de las uñas marcadas y los dedos, a tamaño real
+  const m = mmH(), th = S.h.dir, u = { x: Math.cos(th), y: Math.sin(th) }, n = { x: -u.y, y: u.x };
+  const ns = S.h.nails.filter(q => q.ctrl.length >= 3), all = ns.flatMap(q => catmull(q.ctrl, 6));
+  const as = all.map(q => projA(q, u)), bs = all.map(q => projA(q, n));
+  const r = realCrop(th, Math.min(...as) - 40 / m, Math.max(...as) + 7 / m, Math.min(...bs) - 9 / m, Math.max(...bs) + 9 / m, false);
+  const ol = ns.map(q => { const pts = catmull(q.ctrl).map(r.P), top = pts.reduce((a, b) => b.y < a.y ? b : a); return { pts, name: q.name, at: { x: top.x, y: top.y - 1.2 * PXMM } } });
+  return { canvas: r.canvas, wMm: r.wMm, hMm: r.hMm, ol };
+}
+function drawOl(x, list, dx, dy, names) {          // borde punteado de la uña (y nombre del dedo)
+  x.save(); x.translate(dx, dy); x.strokeStyle = '#000'; x.lineWidth = 0.2 * PXMM; x.setLineDash([0.8 * PXMM, 0.6 * PXMM]); x.lineJoin = 'round';
+  list.forEach(o => { x.beginPath(); o.pts.forEach((q, i) => i ? x.lineTo(q.x, q.y) : x.moveTo(q.x, q.y)); x.closePath(); x.stroke() });
+  x.setLineDash([]);
+  if (names) list.forEach(o => { if (!o.at) return; x.font = `700 ${2.2 * PXMM}px Nunito,sans-serif`; const w = x.measureText(o.name).width + 1.4 * PXMM;
+    x.fillStyle = '#fff'; x.beginPath(); x.roundRect(o.at.x - w / 2, o.at.y - 3 * PXMM, w, 3 * PXMM, 0.8 * PXMM); x.fill();
+    x.fillStyle = '#000'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(o.name, o.at.x, o.at.y - 1.5 * PXMM); x.textAlign = 'left' });
+  x.restore();
+}
 $('addHand').onclick = () => {
-  const side = $('side').value, m = mmH(), list = S.h.placed.filter(p => p.nail);
-  if (!list.length) return $('msgAdd').textContent = 'Pon los tips en uñas marcadas (botón "Poner en la uña") antes de agregar.';
-  list.forEach(p => {
-    const g = nailGeom(p.nail), cut = cutLen(p);
-    S.order[side][p.nail.name] = { tip: p.tip, size: p.tip.size, tipW: p.tip.widthMm, nailW: g.width * m, nailL: g.length * m,
-      lenMm: cut ? Math.min(cut.Lmm, p.tip.lengthMm) : p.tip.lengthMm, shape: S.shape, Lpx: cut ? Math.min(cut.Lpx, p.tip.lenPx) : null, LnPx: cut ? cut.LnPx : null };
+  const side = $('side').value, m = mmH();
+  if (!m) return $('msgAdd').textContent = 'Primero marca la moneda de la foto de la mano.';
+  const nails = S.h.nails.filter(n => n.ctrl.length >= 3);
+  if (!nails.length) return $('msgAdd').textContent = 'Marca al menos una uña (Detectar o Delinear) antes de agregar.';
+  let withTip = 0;
+  nails.forEach(nl => {
+    const g = nailGeom(nl), p = S.h.placed.find(q => q.nail === nl), e = { nailW: g.width * m, nailL: g.length * m, dedo: cropFinger(nl) };
+    if (p) { const cut = cutLen(p); withTip++;
+      Object.assign(e, { tip: p.tip, size: p.tip.size, tipW: p.tip.widthMm, lenMm: cut ? Math.min(cut.Lmm, p.tip.lengthMm) : p.tip.lengthMm, shape: S.shape,
+        Lpx: cut ? Math.min(cut.Lpx, p.tip.lenPx) : null, LnPx: cut ? cut.LnPx : null, foto: makeCrop(p, true) }) }
+    S.order[side][nl.name] = e;
   });
-  $('msgAdd').textContent = `${list.length} dedo(s) agregados a ${side}.`; renderOrder();
+  S.manos[side][S.h.id] = cropHand();
+  $('msgAdd').textContent = `${nails.length} dedo(s) agregados a ${side}` + (withTip < nails.length ? `; ${nails.length - withTip} sin tip (salen en "Dedos reales" y "Mano real").` : '.');
+  renderOrder();
 };
 function renderOrder() {
   const rows = [];
-  for (const side of Object.keys(S.order)) for (const [f, r] of Object.entries(S.order[side]))
-    rows.push(`<div><span><b>${side}</b> · ${esc(f)}</span><span>Talla ${r.size} · ${fmt(r.tipW)} mm <button data-s="${side}" data-f="${esc(f)}" style="min-height:32px;padding:0 10px">x</button></span></div>`);
+  for (const side of Object.keys(S.order)) {
+    for (const [f, r] of Object.entries(S.order[side]))
+      rows.push(`<div><span><b>${side}</b> · ${esc(f)}</span><span>${r.tip ? `Talla ${r.size} · ${fmt(r.tipW)} mm` : `uña ${fmt(r.nailW)} mm`} <button data-s="${side}" data-f="${esc(f)}" aria-label="Quitar" style="min-height:32px;padding:0 10px">×</button></span></div>`);
+    Object.keys(S.manos[side]).forEach((id, i) => rows.push(`<div><span><b>${side}</b> · foto de la mano ${i + 1}</span><span><button data-s="${side}" data-m="${id}" aria-label="Quitar" style="min-height:32px;padding:0 10px">×</button></span></div>`));
+  }
   $('order').innerHTML = rows.join('') || '<p class="stat">Aún no hay manos agregadas. Agrégalas desde el paso 2.</p>';
   drawPrint();
 }
-$('order').onclick = e => { const b = e.target.closest('button'); if (!b) return; delete S.order[b.dataset.s][b.dataset.f]; renderOrder() };
-$('orderClear').onclick = () => { S.order = { 'Mano derecha': {}, 'Mano izquierda': {} }; renderOrder() };
-$('client').oninput = () => drawPrint(); $('paper').onchange = () => drawPrint();
+$('order').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.m) delete S.manos[b.dataset.s][b.dataset.m]; else delete S.order[b.dataset.s][b.dataset.f]; renderOrder() };
+$('orderClear').onclick = () => { S.order = { 'Mano derecha': {}, 'Mano izquierda': {} }; S.manos = { 'Mano derecha': {}, 'Mano izquierda': {} }; renderOrder() };
+$('client').oninput = () => drawPrint(); $('paper').onchange = () => drawPrint(); $('pmode').onchange = () => drawPrint(); $('olPrint').onchange = () => drawPrint();
 
 /* ---------- hoja a tamaño real (300 puntos por pulgada) ---------- */
 const PXMM = 300 / 25.4;
-function layoutPrint() {
-  const Wmm = +$('paper').value, M = 2, items = [];
-  for (const side of Object.keys(S.order)) {
-    const f = Object.keys(S.order[side]).sort((a, b) => (NAMES.indexOf(a) + 9) % 9 - (NAMES.indexOf(b) + 9) % 9);
-    if (f.length) items.push({ side, fingers: f.map(n => ({ name: n, ...S.order[side][n] })) });
-  }
-  return { Wmm, M, items };
-}
+const MODES = { dedo: 'dedos reales', mano: 'mano real', foto: 'uña real con tip', linea: 'contorno del tip' };
 function drawPrint(target) {
-  const pc = target || $('pc'), { Wmm, M, items } = layoutPrint(), x = pc.getContext('2d');
-  const W = Math.round(Wmm * PXMM), mm = v => v * PXMM;
-  const cellW = Math.max(21.5, ...items.flatMap(it => it.fingers.map(f => f.tipW + 4)));
-  const perRow = Math.max(1, Math.floor((Wmm - 2 * M) / cellW));
-  const tipH = Math.max(14, ...items.flatMap(it => it.fingers.map(f => f.lenMm)));
-  const rowH = tipH + 15;
+  const pc = target || $('pc'), x = pc.getContext('2d'), pm = $('pmode').value, ol = $('olPrint').checked;
+  const Wmm = +$('paper').value, M = 2, avail = Wmm - 2 * M, mm = v => v * PXMM, items = [];
+  for (const side of Object.keys(S.order)) {
+    const fingers = Object.keys(S.order[side]).sort((a, b) => (NAMES.indexOf(a) + 9) % 9 - (NAMES.indexOf(b) + 9) % 9)
+      .map(n => ({ name: n, ...S.order[side][n] })).filter(f => pm === 'dedo' || f.tip);
+    const hands = Object.values(S.manos[side]);
+    if (pm === 'mano' ? hands.length : fingers.length) items.push({ side, fingers, hands });
+  }
+  const ph = f => pm === 'foto' ? f.foto : pm === 'dedo' ? f.dedo : null;
+  const all = items.flatMap(it => it.fingers);
+  const cellW = Math.max(21.5, ...all.map(f => (ph(f) ? ph(f).wMm + 1.5 : f.tipW + 3)));
+  const perRow = Math.max(1, Math.floor(avail / cellW));
+  const tipH = Math.max(14, ...all.map(f => ph(f) ? ph(f).hMm : f.lenMm)), rowH = tipH + 13;
+  const parts = h => Math.max(1, Math.ceil(h.wMm / avail - 1e-6));
   let H = 22;
-  items.forEach(it => { H += 7 + Math.ceil(it.fingers.length / perRow) * rowH });
+  items.forEach(it => { H += 6; if (pm === 'mano') it.hands.forEach(h => { H += parts(h) * (h.hMm + 7) }); else H += Math.ceil(it.fingers.length / perRow) * rowH + 2 });
   H += 14;
-  pc.width = W; pc.height = Math.round(mm(H));
-  if (!target) { pc.style.width = Math.min(W / 2.2, pc.parentElement.clientWidth - 24) + 'px' }
+  pc.width = Math.round(mm(Wmm)); pc.height = Math.round(mm(H));
+  if (!target) pc.style.width = Math.min(pc.width / 2.2, pc.parentElement.clientWidth - 28) + 'px';
   x.fillStyle = '#fff'; x.fillRect(0, 0, pc.width, pc.height); x.fillStyle = '#000'; x.strokeStyle = '#000'; x.textBaseline = 'top';
-  const font = (sz, w = 600) => x.font = `${w} ${mm(sz)}px "Josefin Sans",sans-serif`;
+  const font = (sz, w = 600, f = 'Nunito') => x.font = `${w} ${mm(sz)}px ${f},sans-serif`;
   let y = M;
-  font(4.2, 700); x.fillText('Yüito Nails', mm(M), mm(y)); y += 5.2;
-  font(3.2, 600); x.fillText(($('client').value || 'Clienta').slice(0, 40), mm(M), mm(y)); y += 4.2;
-  font(2.4, 400); x.fillText(new Date().toLocaleDateString('es-CO') + ' · escala real · medidas en mm', mm(M), mm(y)); y += 4;
+  font(4.4, 600, 'Fredoka'); x.fillText('Yüito Nails', mm(M), mm(y)); y += 5.4;
+  font(3.2, 700); x.fillText(($('client').value || 'Clienta').slice(0, 40), mm(M), mm(y)); y += 4.2;
+  font(2.4, 400); x.fillText(new Date().toLocaleDateString('es-CO') + ' · ' + MODES[pm] + ' · escala real · mm', mm(M), mm(y)); y += 4;
   x.lineWidth = mm(0.25); x.beginPath(); x.moveTo(mm(M), mm(y)); x.lineTo(mm(Wmm - M), mm(y)); x.stroke(); y += 2;
-  if (!items.length) { font(2.6, 400); x.fillText('Agrega una mano en el paso 2.', mm(M), mm(y + 2)) }
+  if (!items.length) { font(2.6, 400); x.fillText(pm === 'foto' || pm === 'linea' ? 'Para esta opción pon tips en las uñas (paso 2).' : 'Agrega una mano en el paso 2.', mm(M), mm(y + 2)) }
   items.forEach(it => {
-    font(3, 700); x.fillText(it.side, mm(M), mm(y)); y += 5;
+    font(3, 700); x.fillText(it.side, mm(M), mm(y)); y += 6;
+    if (pm === 'mano') {
+      it.hands.forEach(h => {
+        const n = parts(h), tw = h.wMm / n, sw = Math.round(mm(tw));
+        for (let i = 0; i < n; i++) {
+          font(2.3, 600); x.fillText(n > 1 ? `Parte ${i + 1} de ${n} · une por el borde ${i ? 'izquierdo' : 'derecho'}` : 'Mano a tamaño real', mm(M), mm(y)); y += 4;
+          const sx = i * sw, X = Math.round(mm(M)), Y = Math.round(mm(y));
+          x.drawImage(h.canvas, sx, 0, Math.min(sw, h.canvas.width - sx), h.canvas.height, X, Y, Math.min(sw, h.canvas.width - sx), h.canvas.height);
+          x.save(); x.beginPath(); x.rect(X, Y, sw, h.canvas.height); x.clip(); drawOl(x, ol ? h.ol : h.ol.map(o => ({ ...o, pts: [] })), X - sx, Y, true); x.restore();
+          x.lineWidth = mm(0.15); x.strokeRect(X, Y, Math.min(sw, h.canvas.width - sx), h.canvas.height);
+          x.lineWidth = mm(0.25); x.beginPath();                       // marcas cada 10 mm para unir las partes
+          for (let k = 0; k <= h.hMm; k += 10) { const yy = Y + mm(k); x.moveTo(X - mm(1.5), yy); x.lineTo(X, yy); x.moveTo(X + Math.min(sw, h.canvas.width - sx), yy); x.lineTo(X + Math.min(sw, h.canvas.width - sx) + mm(1.5), yy) }
+          x.stroke(); y += h.hMm + 3;
+        }
+      });
+      return;
+    }
     it.fingers.forEach((f, i) => {
-      const col = i % perRow, row = Math.floor(i / perRow), cx = M + cellW * col + cellW / 2, top = y + row * rowH;
-      const t = f.tip, s = t.mmpx * PXMM;          // px del tip → px de impresión
-      const L = f.Lpx ? f.Lpx : t.lenPx;
-      x.save();
-      x.translate(mm(cx), mm(top + tipH));          // base abajo, punta arriba
-      x.rotate(-Math.PI / 2 - t.ang); x.scale(s, s); x.translate(-t.baseP.x, -t.baseP.y);
-      const cut = f.Lpx ? { Lpx: f.Lpx, LnPx: f.LnPx, shape: f.shape } : null;
-      drawTipShape(x, t, cut, '#fff', mm(0.35) / s, '#000', 0);
-      x.restore();
-      font(2.6, 700); x.textAlign = 'center';
-      x.fillText(`${f.name}`, mm(cx), mm(top + tipH + 1.2));
-      font(2.3, 600); x.fillText(`Talla ${f.size} · ${fmt(f.tipW)}`, mm(cx), mm(top + tipH + 4.4));
-      font(2.1, 400); x.fillText(`uña ${fmt(f.nailW)} · L ${fmt(f.lenMm)}`, mm(cx), mm(top + tipH + 7.3));
-      if (f.Lpx) { font(2, 400); x.fillText(SHAPES[f.shape] || '', mm(cx), mm(top + tipH + 10)) }
+      const col = i % perRow, row = Math.floor(i / perRow), cx = M + cellW * col + cellW / 2, top = y + row * rowH, pf = ph(f);
+      if (pf) {                                       // foto real: 1 mm de la foto = 1 mm impreso
+        const left = Math.round(mm(cx) - pf.canvas.width / 2), topPx = Math.round(mm(top + tipH) - pf.canvas.height);
+        x.drawImage(pf.canvas, left, topPx);
+        if (pm === 'dedo' && ol) drawOl(x, pf.ol, left, topPx, false);
+        x.lineWidth = mm(0.15); x.strokeStyle = '#000'; x.strokeRect(left + (pm === 'dedo' ? mm(3.6) : 0), topPx, pf.canvas.width - (pm === 'dedo' ? mm(3.6) : 0), pf.canvas.height);
+      } else {
+        const t = f.tip, s = t.mmpx * PXMM;
+        x.save(); x.translate(mm(cx), mm(top + tipH)); x.rotate(-Math.PI / 2 - t.ang); x.scale(s, s); x.translate(-t.baseP.x, -t.baseP.y);
+        drawTipShape(x, t, f.Lpx ? { Lpx: f.Lpx, LnPx: f.LnPx, shape: f.shape } : null, '#fff', mm(0.35) / s, '#000', 0);
+        x.restore();
+      }
+      const lt = top + tipH + 1; x.textAlign = 'center';
+      font(2.6, 700); x.fillText(f.name, mm(cx), mm(lt + 1));
+      if (f.tip) {
+        font(2.3, 600); x.fillText(`Talla ${f.size} · ${fmt(f.tipW)}`, mm(cx), mm(lt + 4.2));
+        font(2.1, 400); x.fillText(`uña ${fmt(f.nailW)} · L ${fmt(f.lenMm)}`, mm(cx), mm(lt + 7.1));
+        if (f.Lpx) { font(2, 400); x.fillText(SHAPES[f.shape] || '', mm(cx), mm(lt + 9.8)) }
+      } else {
+        font(2.3, 600); x.fillText(`uña ${fmt(f.nailW)} mm`, mm(cx), mm(lt + 4.2));
+        font(2.1, 400); x.fillText(`largo ${fmt(f.nailL)} mm`, mm(cx), mm(lt + 7.1));
+      }
       x.textAlign = 'left';
     });
     y += Math.ceil(it.fingers.length / perRow) * rowH + 2;
@@ -928,11 +1121,13 @@ $('printDl').onclick = async () => {
 /* ---------- pestañas ---------- */
 function tab(n) {
   [1, 2, 3].forEach(k => { $('p' + k).hidden = n !== k; $('tab' + k).classList.toggle('on', n === k) });
+  if (window.scrollY > 0) window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   if (n === 3) { renderOrder(); return }
   requestAnimationFrame(() => (n === 1 ? V1 : V2).resize());
 }
 $('tab1').onclick = () => tab(1); $('tab2').onclick = () => tab(2); $('tab3').onclick = () => tab(3);
 mode1('coin'); mode2('move'); upd(); syncSel(); renderOrder();
+document.querySelectorAll('.msg').forEach(el => new MutationObserver(() => { el.classList.remove('flash'); void el.offsetWidth; if (el.textContent) el.classList.add('flash') }).observe(el, { childList: true, characterData: true, subtree: true }));
 document.fonts?.ready.then(() => { V1.render(); V2.render(); drawPrint() });
 
 /* ---------- cajita guardada en la página ---------- */
