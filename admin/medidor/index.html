@@ -112,6 +112,10 @@ label.file input{position:absolute;opacity:0;width:1px;height:1px}
 .caja button img{height:50px;max-width:100%;object-fit:contain;transition:transform .35s var(--spring)}
 @media(hover:hover){.caja button:hover img{transform:translateY(-3px) rotate(-5deg)}}
 .caja button span{font-size:15px}
+.caja .cell{position:relative;display:grid}
+.caja button.x{--sh:var(--wine-d);position:absolute;z-index:2;top:-7px;right:-7px;min-height:0;min-width:28px;height:28px;margin:0;padding:0 7px;border-radius:14px;border:2px solid #fff;background:var(--wine);color:#fff;font:700 16px/1 Nunito,sans-serif;box-shadow:0 2px 0 var(--sh);animation:none}
+.caja button.x[data-arm]{font-size:11px;background:#c0392b;right:-4px}
+.caja button.x::after{content:"";position:absolute;inset:-8px}
 .caja button small{font:400 12px Nunito,sans-serif;color:var(--soft)}
 .caja button.vacia{background:var(--peach);opacity:.6}
 .caja button.a{border-color:var(--wine-d);background:var(--salvia);animation:glow 1.8s ease-in-out infinite}
@@ -726,23 +730,24 @@ function suggestion() {
 function renderCajas() {
   const sg = suggestion();
   const cell = s => { const t = S.tips[s]; const cls = (!t ? 'vacia' : s === sg.a ? 'a' : s === sg.b ? 'b' : '') + (s === S.nuevo ? ' nuevo' : '');
-    return `<button class="${cls}" data-s="${s}" aria-label="Tip número ${s}"><span>${s}</span>${t ? `<img src="${t.url}" alt=""><small>${fmt(t.widthMm)} mm</small>` : '<small>vacío</small>'}</button>` };
+    return `<div class="cell"><button class="${cls}" data-s="${s}" aria-label="Tip número ${s}"><span>${s}</span>${t ? `<img src="${t.url}" alt=""><small>${fmt(t.widthMm)} mm</small>` : '<small>vacío</small>'}</button>` +
+      (t ? `<button class="x" data-x="${s}" aria-label="Sacar el tip ${s} de la cajita" title="Sacar de la cajita">×</button>` : '') + '</div>' };
   const html = SIZES.map(cell).join('');
   $('caja1').innerHTML = html; $('caja2').innerHTML = html;
-  if (!$('libnote').dataset.busy) $('libnote').textContent = Object.keys(S.tips).length ? 'Para cambiar un tip, recórtalo de nuevo con el mismo número. Toca dos veces un compartimento para vaciarlo.' : 'Recorta los tips y quedan guardados aquí para la próxima vez.';
+  if (!$('libnote').dataset.busy) $('libnote').textContent = Object.keys(S.tips).length ? 'Para cambiar un tip, recórtalo de nuevo con el mismo número. Para sacarlo de la cajita toca la × y luego otra vez para confirmar.' : 'Recorta los tips y quedan guardados aquí para la próxima vez.';
 }
-$('caja1').onclick = e => {
-  const b = e.target.closest('button'); if (!b) return; const s = +b.dataset.s, t = S.tips[s]; if (!t) return;
-  if (b.dataset.arm) {
-    delete S.tips[s];
-    if (db) db.collection('tips').doc('talla-' + s).delete().catch(() => {}); else local.del(s).catch(() => {});
-    if (assets && t.assetId) assets.delete(t.assetId).catch(() => {});
-    S.h.placed = S.h.placed.filter(p => p.tip !== t); renderCajas(); V2.render(); return;
-  }
-  b.dataset.arm = 1; b.querySelector('small').textContent = 'otra vez';
-  setTimeout(() => { if (b.isConnected) { delete b.dataset.arm; b.querySelector('small').textContent = fmt(t.widthMm) + ' mm' } }, 2500);
-};
+function delTip(b) {                             // × de la cajita: primer toque pregunta, el segundo borra
+  const s = +b.dataset.x, t = S.tips[s]; if (!t) return;
+  if (!b.dataset.arm) { b.dataset.arm = 1; b.textContent = '¿Borrar?'; setTimeout(() => { if (b.isConnected) { delete b.dataset.arm; b.textContent = '×' } }, 3000); return }
+  delete S.tips[s];
+  if (db) db.collection('tips').doc('talla-' + s).delete().catch(() => {}); else local.del(s).catch(() => {});
+  if (assets && t.assetId) assets.delete(t.assetId).catch(() => {});
+  S.h.placed = S.h.placed.filter(p => p.tip !== t); S.h.sel = -1;
+  renderCajas(); syncSel(); lenCheck();
+}
+$('caja1').onclick = e => { const x = e.target.closest('button.x'); if (x) delTip(x) };
 $('caja2').onclick = e => {
+  const x = e.target.closest('button.x'); if (x) return delTip(x);
   const b = e.target.closest('button'); if (!b) return; const t = S.tips[+b.dataset.s];
   if (!t) return $('lib2note').textContent = 'Ese compartimento está vacío: recorta ese tip en el paso 1.';
   if (!S.h.img) return $('lib2note').textContent = 'Primero sube la foto de la mano.';
