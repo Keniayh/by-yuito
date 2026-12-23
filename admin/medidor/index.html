@@ -58,6 +58,7 @@ main{max-width:1240px;margin:auto;padding:14px 16px 40px}
 .side>.box:nth-child(2){animation-delay:.04s}.side>.box:nth-child(3){animation-delay:.08s}.side>.box:nth-child(4){animation-delay:.12s}.side>.box:nth-child(5){animation-delay:.16s}.side>.box:nth-child(n+6){animation-delay:.2s}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}}
 .stage{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:10px;position:relative}
+.lblbtn{position:absolute;top:18px;right:18px;z-index:2;font-size:12px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.88);box-shadow:none}
 canvas.view{display:block;width:100%;height:min(64vh,620px);border-radius:14px;background:var(--well);touch-action:none;cursor:crosshair}
 .empty{position:absolute;left:50%;top:calc(10px + min(32vh,310px));transform:translate(-50%,-50%);white-space:nowrap;animation:bob 2.6s ease-in-out infinite}
 @keyframes bob{50%{transform:translate(-50%,calc(-50% - 6px))}}
@@ -189,6 +190,7 @@ label.file input{position:absolute;opacity:0;width:1px;height:1px}
 <section id="p2" class="panel">
   <div class="stage">
     <canvas id="c2" class="view"></canvas>
+    <button id="lblMode" type="button" class="lblbtn" aria-label="Cambiar qué etiquetas se ven">Etiquetas: solo la elegida</button>
     <label class="file empty" id="e2">Subir foto de la mano<input id="f2b" type="file" accept="image/*"></label>
     <p class="hint">Sube la foto de la mano con la moneda, marca la moneda y luego las uñas. Saca tips de la cajita: arrastra el tip para moverlo y el punto amarillo de la punta para girarlo. El tamaño no cambia porque sale de la moneda.</p>
   </div>
@@ -836,8 +838,10 @@ function drawHand(ctx, V, exp) {
       if (!exp && i === S.h.nsel) {
         drawSides(ctx, g, k);
       }
-      const left = g.cur.reduce((a, b) => b.x < a.x ? b : a);
-      label(ctx, k, { x: left.x - 130 * k, y: left.y }, n.name, `uña ${fmt(g.width * m)} mm`, true);
+      if (exp || S.lbl === 'todas' || (S.lbl !== 'ninguna' && i === S.h.nsel)) {
+        const left = g.cur.reduce((a, b) => b.x < a.x ? b : a);
+        label(ctx, k, { x: left.x - 130 * k, y: left.y }, n.name, `uña ${fmt(g.width * m)} mm`, true);
+      }
     }
   });
   if (S.h.drawing) drawCurve(ctx, V, S.h.drawing, YEL, true);
@@ -849,11 +853,15 @@ function drawHand(ctx, V, exp) {
     ctx.restore();
     const e = apply(M, endLocal(p, cut));
     if (!exp && i === S.h.sel) { ctx.fillStyle = YEL; ctx.beginPath(); ctx.arc(e.x, e.y, 12 * k, 0, 7); ctx.fill(); ctx.lineWidth = 2 * k; ctx.strokeStyle = BROWN; ctx.stroke() }
-    label(ctx, k, e, `Talla ${t.size}`, cut ? `${fmt(t.widthMm)} mm · ${fmt(Math.min(cut.Lmm, t.lengthMm))} mm de largo` : `tip ${fmt(t.widthMm)} mm`, false);
+    if (exp || S.lbl === 'todas' || (S.lbl !== 'ninguna' && (i === S.h.sel || (p.nail && S.h.nails[S.h.nsel] === p.nail)))) label(ctx, k, e, `Talla ${t.size}`, cut ? `${fmt(t.widthMm)} mm · ${fmt(Math.min(cut.Lmm, t.lengthMm))} mm de largo` : `tip ${fmt(t.widthMm)} mm`, false);
   });
 }
 function endLocal(p, cut) { const t = p.tip; cut = cut === undefined ? cutLen(p) : cut; return cut ? { x: t.baseP.x + t.u.x * Math.min(cut.Lpx, t.lenPx), y: t.baseP.y + t.u.y * Math.min(cut.Lpx, t.lenPx) } : t.pointP }
+S.lbl = (() => { try { return localStorage.getItem('yn-lbl') || 'elegida' } catch (e) { return 'elegida' } })();
+const LBL = { elegida: 'Etiquetas: solo la elegida', todas: 'Etiquetas: todas', ninguna: 'Etiquetas: ocultas' };
 const V2 = Viewer($('c2'), (ctx, V) => { drawCoin(ctx, V, S.h.coin, S.h.mode === 'coin'); drawHand(ctx, V, false) });
+$('lblMode').textContent = LBL[S.lbl] || LBL.elegida;
+$('lblMode').onclick = () => { S.lbl = { elegida: 'todas', todas: 'ninguna', ninguna: 'elegida' }[S.lbl] || 'elegida'; try { localStorage.setItem('yn-lbl', S.lbl) } catch (e) {} $('lblMode').textContent = LBL[S.lbl]; V2.render() };
 bindPointers(V2, {
   grab(ip) {
     if (!S.h.img) return null;
