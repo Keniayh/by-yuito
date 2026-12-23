@@ -213,6 +213,12 @@ label.file input{position:absolute;opacity:0;width:1px;height:1px}
       <div class="chips" id="dirs"><button data-d="180" aria-label="Izquierda">←</button><button data-d="-90" aria-label="Arriba">↑</button><button data-d="0" class="on" aria-label="Derecha">→</button><button data-d="90" aria-label="Abajo">↓</button></div>
       <p class="stat">El ancho se mide de lado a lado, perpendicular al dedo. Si un dedo está inclinado, gira su tip con el punto amarillo y pulsa otra vez "Poner en la uña".</p>
       <div class="nails" id="nails"></div>
+      <div id="axisBox" hidden style="margin-top:8px">
+        <label class="stat" for="axis">Inclinación de esta uña: <b id="axisOut">0°</b> <span id="axisMode"></span></label>
+        <input id="axis" type="range" min="-60" max="60" step="0.5" value="0">
+        <div class="row"><button id="axisAuto" type="button">Automático</button></div>
+        <p class="stat">La línea punteada amarilla es donde se mide el ancho: debe cruzar la uña de lado a lado en su parte más ancha. Si el dedo está torcido, mueve la inclinación hasta que quede atravesada.</p>
+      </div>
     </div>
     <div class="box">
       <h2>Cajita de tips</h2>
@@ -754,7 +760,7 @@ $('caja2').onclick = e => {
   if (!mmH()) return $('lib2note').textContent = 'Primero marca la moneda de la foto de la mano.';
   const W = V2.canvas.width / V2.dpr, H = V2.canvas.height / V2.dpr, c = V2.toImg(W / 2, H / 2);
   const cur = S.h.nails[S.h.nsel];
-  const p = { tip: t, x: c.x, y: c.y, angle: cur && cur.ang !== undefined ? cur.ang : S.h.dir, op: +$('op').value / 100, nail: null };
+  const p = { tip: t, x: c.x, y: c.y, angle: cur && cur.ctrl.length >= 3 ? nailAng(cur) : S.h.dir, op: +$('op').value / 100, nail: null };
   if (cur) S.h.placed = S.h.placed.filter(q => q.nail !== cur);      // cambiar el tip de esa uña
   S.h.placed.push(p); S.h.sel = S.h.placed.length - 1; mode2('move');
   if (cur) snapTo(p, cur);
@@ -762,7 +768,18 @@ $('caja2').onclick = e => {
 };
 
 /* ---------- PASO 2: uñas ---------- */
-function nailAng(n) { return n.ang ?? S.h.dir }
+function autoAng(n) {                          // eje propio de cada uña: la dirección (±40° del dedo) en la que la uña es más angosta
+  const cur = catmull(n.ctrl, 6); let best = S.h.dir, bs = 1e18, bd = 0, w0 = 0;
+  for (let d = -40; d <= 40; d++) {
+    const th = S.h.dir + d * Math.PI / 180, nx = -Math.sin(th), ny = Math.cos(th); let lo = 1e18, hi = -1e18;
+    for (const p of cur) { const w = p.x * nx + p.y * ny; if (w < lo) lo = w; if (w > hi) hi = w }
+    const sc = (hi - lo) * (1 + 0.0004 * Math.abs(d)); if (sc < bs) { bs = sc; best = th; bd = d }
+    if (d === 0) w0 = hi - lo;
+  }
+  // solo se usa si la uña es claramente alargada en otra dirección; en uñas redondas manda la dirección del dedo
+  return Math.abs(bd) < 38 && w0 / bs > 1.12 ? best : S.h.dir;
+}
+function nailAng(n) { if (n.ang !== undefined) return n.ang; if (n.ctrl.length < 3) return S.h.dir; const k = n.ctrl.map(p => p.x.toFixed(1) + ',' + p.y.toFixed(1)).join(';') + '|' + S.h.dir; if (n._k !== k) { n._k = k; n._a = autoAng(n) } return n._a }
 function nailGeom(n) {                          // ejes según la dirección del dedo (no según la forma de la uña)
   const cur = catmull(n.ctrl, 10), th = nailAng(n), u = { x: Math.cos(th), y: Math.sin(th) };
   let mx = 0, my = 0; cur.forEach(p => { mx += p.x; my += p.y }); mx /= cur.length; my /= cur.length;
@@ -772,7 +789,9 @@ function nailGeom(n) {                          // ejes según la dirección del
 }
 function snapTo(p, n) {                         // base en la cutícula, centrado entre los costados, en la dirección del tip
   if (!n || n.ctrl.length < 3) return;
-  n.ang = p.angle; const g = nailGeom(n);
+  delete n.ang; const auto = nailAng(n), dd = Math.abs(((p.angle - auto) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI);
+  if (dd > 0.009) n.ang = p.angle;                 // el tip quedó girado a mano: esa uña usa ese eje
+  const g = nailGeom(n);
   p.x = g.a.x; p.y = g.a.y; p.nail = n;
 }
 function tipScale(t) { const m = mmH(); return m ? t.mmpx / m : null }
@@ -888,9 +907,23 @@ function renderNails() {
     const w = m && n.ctrl.length >= 3 ? fmt(nailGeom(n).width * m) + ' mm' : '';
     return `<button data-i="${i}" class="${i === S.h.nsel ? 'on' : ''}"><b>${esc(n.name)}</b> · ${w}</button>`;
   }).join('') + (S.h.nsel >= 0 ? `<div class="chips">${NAMES.map(x => `<button data-n="${x}">${x}</button>`).join('')}</div>` : '');
+  syncAxis();
   const sg = suggestion();
   if (sg.w) $('nails').insertAdjacentHTML('beforeend', `<p class="stat">Ancho de ${esc(S.h.nails[S.h.nsel].name)}: <b>${fmt(sg.w)} mm</b>. ` + (sg.a !== undefined ? `Ajustada: <b>${sg.a}</b>` + (sg.b !== undefined ? ` · Una más: <b>${sg.b}</b>` : '') : 'Ningún tip de la cajita es tan ancho.') + '</p>');
 }
+function syncAxis() {
+  const n = S.h.nails[S.h.nsel], ok = n && n.ctrl.length >= 3; $('axisBox').hidden = !ok; if (!ok) return;
+  const d = ((nailAng(n) - S.h.dir) * 180 / Math.PI + 540) % 360 - 180;
+  $('axis').value = d.toFixed(1); $('axisOut').textContent = d.toFixed(1).replace('.', ',') + '°'; $('axisMode').textContent = n.ang === undefined ? '(automática)' : '(a mano)';
+}
+function setAxis(n, ang) {
+  if (ang === undefined) delete n.ang; else n.ang = ang;
+  S.h.placed.forEach(p => { if (p.nail === n) { p.angle = nailAng(n); snapTo(p, n) } });
+}
+$('axis').oninput = () => { const n = S.h.nails[S.h.nsel]; if (!n) return; setAxis(n, S.h.dir + +$('axis').value * Math.PI / 180);
+  $('axisOut').textContent = (+$('axis').value).toFixed(1).replace('.', ',') + '°'; $('axisMode').textContent = '(a mano)'; V2.render(); lenCheck() };
+$('axis').onchange = () => { renderNails(); renderCajas(); syncSel(true) };
+$('axisAuto').onclick = () => { const n = S.h.nails[S.h.nsel]; if (!n) return; setAxis(n, undefined); renderNails(); renderCajas(); syncSel(); lenCheck() };
 $('nails').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.i) S.h.nsel = +b.dataset.i; else if (b.dataset.n && S.h.nails[S.h.nsel]) S.h.nails[S.h.nsel].name = b.dataset.n;
