@@ -38,10 +38,25 @@ window.Yuito = window.Yuito || {};
     },
     patchPedido: function (id, patch) { return db().from('nails_pedidos').update(patch).eq('id', id).select().single().then(unwrap); },
     deletePedido: function (id) {
-      return db().storage.from(B).list('pedidos/' + id, { limit: 100 }).then(function (r) {
-        var files = (r.data || []).map(function (f) { return 'pedidos/' + id + '/' + f.name; });
-        return files.length ? db().storage.from(B).remove(files) : null;
+      var ls = function (dir) { return db().storage.from(B).list(dir, { limit: 1000 }).then(function (r) { return (r.data || []).filter(function (f) { return f.id; }).map(function (f) { return dir + '/' + f.name; }); }); };
+      return Promise.all([ls('pedidos/' + id), ls('pedidos/' + id + '/fotos')]).then(function (a) {
+        var files = a[0].concat(a[1]); return files.length ? db().storage.from(B).remove(files) : null;
       }).then(function () { return db().from('nails_pedidos').delete().eq('id', id).then(unwrap); });
+    },
+    addFotos: function (id, list) {               // list: [{tipo, file}] · misma resolución, para medir
+      return Promise.all(list.map(function (x, i) {
+        var f = x.file, ready = /^image\/(jpeg|png|webp)$/.test(f.type) && f.size <= 10 * 1024 * 1024 ? Promise.resolve(f) :
+          createImageBitmap(f).then(function (bmp) { var c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height; c.getContext('2d').drawImage(bmp, 0, 0); return new Promise(function (r) { c.toBlob(r, 'image/jpeg', 0.92); }); });
+        return ready.then(function (blob) {
+          var path = 'pedidos/' + id + '/fotos/' + x.tipo + '-' + Date.now() + '-' + i + (blob.type === 'image/png' ? '.png' : blob.type === 'image/webp' ? '.webp' : '.jpg');
+          return api.upload(path, blob).then(function () { return { tipo: x.tipo, path: path, fecha: new Date().toISOString() }; });
+        });
+      })).then(function (nuevas) {
+        return db().from('nails_pedidos').select('medicion').eq('id', id).single().then(unwrap).then(function (row) {
+          var med = Object.assign({}, row.medicion || {}); med.fotos = (med.fotos || []).concat(nuevas);
+          return api.patchPedido(id, { medicion: med });
+        });
+      });
     },
     upload: function (path, blob) { return db().storage.from(B).upload(path, blob, { contentType: blob.type || 'image/jpeg', upsert: true }).then(unwrap); },
     remove: function (path) { return path ? db().storage.from(B).remove([path]) : Promise.resolve(); },
@@ -115,6 +130,7 @@ window.Yuito = window.Yuito || {};
     return load();
   }
 
+  var FOTOS = [['izquierda', 'Mano izquierda'], ['derecha', 'Mano derecha'], ['tips', 'Tips']];
   function editor(p, done) {
     var d = document.getElementById('dlg-edit'), refBlob = null, tl = (p && p.tallas) || {};
     p = p || { nombre: '', telefono: '', entrega: '', estado: 'midiendo', dedos: ['', '', '', '', ''], notas: '' };
@@ -124,6 +140,10 @@ window.Yuito = window.Yuito || {};
       '<div class="n2"><div class="fld"><label for="n-ent">Fecha de entrega</label><input id="n-ent" type="date" value="' + esc(p.entrega || '') + '"></div>' +
       '<div class="fld"><label for="n-est">Estado</label><select id="n-est">' + Object.keys(ESTADOS).map(function (k) { return '<option value="' + k + '"' + (k === p.estado ? ' selected' : '') + '>' + ESTADOS[k] + '</option>'; }).join('') + '</select></div></div>' +
       '<div class="fld"><label for="n-ref">Foto de referencia del diseño</label><input id="n-ref" type="file" accept="image/jpeg,image/png,image/webp"><label for="n-ref" class="btn sm alt filebtn">Elegir foto</label><img class="nprev" alt="" hidden></div>' +
+      '<fieldset class="fld"><legend>Fotos para medir (con la moneda)</legend>' + FOTOS.map(function (x) {
+        var n = (((p.medicion || {}).fotos) || []).filter(function (f) { return f.tipo === x[0]; }).length;
+        return '<div class="nrow nfoto"><span>' + x[1] + '</span><input id="n-f' + x[0] + '" type="file" accept="image/*" multiple><label for="n-f' + x[0] + '" class="btn sm alt filebtn">Elegir</label><small data-c="' + x[0] + '">' + (n ? n + ' guardada' + (n > 1 ? 's' : '') : 'ninguna') + '</small></div>';
+      }).join('') + '<p class="hint left">En el medidor solo toca la foto para cargarla, sin buscarla en la galería.</p></fieldset>' +
       '<fieldset class="fld"><legend>Diseño por dedo</legend>' + DEDOS.map(function (dd, i) { return '<div class="nrow"><label for="n-d' + i + '">' + dd + '</label><input id="n-d' + i + '" maxlength="120" value="' + esc(p.dedos[i]) + '"></div>'; }).join('') + '</fieldset>' +
       MANOS.map(function (m, k) { return '<fieldset class="fld"><legend>Tallas · ' + m + '</legend><div class="nfing in">' + DEDOS.map(function (dd, i) { return '<div><input id="n-t' + k + i + '" maxlength="4" aria-label="Talla ' + dd + ' ' + m + '" value="' + esc((tl[m] || [])[i] || '') + '">' + dd + '</div>'; }).join('') + '</div></fieldset>'; }).join('') +
       '<p class="hint left">Las tallas se llenan solas al guardar la medición en el medidor; aquí puede corregirlas.</p>' +
@@ -131,6 +151,7 @@ window.Yuito = window.Yuito || {};
       '<p class="err" role="alert" hidden></p><div class="row end"><button class="btn sm alt" value="no" formnovalidate>Cancelar</button><button class="btn sm" type="submit" value="si">Guardar</button></div></form>';
     var f = d.querySelector('form'), prev = d.querySelector('.nprev'), err = d.querySelector('.err'), $ = function (id) { return d.querySelector('#' + id); };
     if (p.ref_path) signed(p.ref_path).then(function (u) { if (u) { prev.src = u; prev.hidden = false; } });
+    FOTOS.forEach(function (x) { $('n-f' + x[0]).onchange = function () { var n = this.files.length; if (n) d.querySelector('[data-c="' + x[0] + '"]').textContent = '+ ' + n + ' nueva' + (n > 1 ? 's' : ''); }; });
     $('n-ref').onchange = function () {
       var file = this.files[0]; if (!file) return;
       Y.imaging.prepare(file).then(function (r) { refBlob = r.blob || r; prev.src = URL.createObjectURL(refBlob); prev.hidden = false; }, function (e) { err.textContent = e.message; err.hidden = false; });
@@ -146,6 +167,9 @@ window.Yuito = window.Yuito || {};
         if (!refBlob) return row;
         var path = 'pedidos/' + row.id + '/referencia-' + Date.now() + '.' + (refBlob.type === 'image/png' ? 'png' : refBlob.type === 'image/webp' ? 'webp' : 'jpg');
         return api.upload(path, refBlob).then(function () { var old = p.ref_path; return api.patchPedido(row.id, { ref_path: path }).then(function (r2) { if (old) api.remove(old); return r2; }); });
+      }).then(function (row) {
+        var list = []; FOTOS.forEach(function (x) { [].forEach.call($('n-f' + x[0]).files, function (f) { list.push({ tipo: x[0], file: f }); }); });
+        if (!list.length) return row; U.busy(btn, true, 'Subiendo fotos…'); return api.addFotos(row.id, list);
       }).then(function () { d.close(); U.toast('Clienta guardada.'); done(); }, function (e) { U.busy(btn, false); err.textContent = missing(e) ? 'Falta activar la base de datos de Yüito Nails (archivo 004_nails.sql).' : e.message; err.hidden = false; });
     });
     d.showModal(); setTimeout(function () { $('n-nom').focus(); }, 30);

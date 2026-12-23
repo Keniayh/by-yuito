@@ -58,6 +58,7 @@ main{max-width:1240px;margin:auto;padding:14px 16px 40px}
 .side>.box:nth-child(2){animation-delay:.04s}.side>.box:nth-child(3){animation-delay:.08s}.side>.box:nth-child(4){animation-delay:.12s}.side>.box:nth-child(5){animation-delay:.16s}.side>.box:nth-child(n+6){animation-delay:.2s}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}}
 .stage{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:10px;position:relative}
+#orderClear{background:#fff;color:#a2384a;border-color:#e7b7bf}
 .fine{align-items:center;gap:6px}.fine .stat{flex:1;margin:0}.fine button{min-width:44px;padding:6px 0}
 #caja2 button.pick{outline:3px solid #ffd400;outline-offset:2px}
 .lblbtn{position:absolute;top:18px;right:18px;z-index:2;font-size:12px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.88);box-shadow:none}
@@ -310,7 +311,7 @@ label.file input{position:absolute;opacity:0;width:1px;height:1px}
     <div class="box">
       <h2>Pedido</h2>
       <div class="order" id="order"></div>
-      <div class="row" style="margin-top:10px"><button id="printDl" class="main">Descargar para imprimir</button><button id="orderClear">Vaciar pedido</button></div>
+      <div class="row" style="margin-top:10px"><button id="printDl" class="main">Descargar para imprimir</button><button id="orderClear" class="danger">Quitar todo de la lista</button></div>
       <p class="msg" id="msg3"></p>
       <div id="printOut" hidden><p class="stat">Mantén presionada la imagen para guardarla.</p><img id="printImg" alt="Hoja para imprimir" style="width:100%;border-radius:8px;background:#fff"></div>
     </div>
@@ -756,8 +757,12 @@ function lenCheck() {
 /* ---------- cajita ---------- */
 function suggestion() {
   const n = S.h.nails[S.h.nsel], m = mmH(); if (!n || !m || n.ctrl.length < 3) return {};
-  const w = nailGeom(n).width * m, have = SIZES.map(s => S.tips[s]).filter(Boolean).filter(t => t.widthMm >= w).sort((a, b) => a.widthMm - b.widthMm);
-  return { a: have[0]?.size, b: have[1]?.size, w };
+  const w = nailGeom(n).width * m, all = SIZES.map(s => S.tips[s]).filter(Boolean), have = all.filter(t => t.widthMm >= w).sort((a, b) => a.widthMm - b.widthMm);
+  const under = all.filter(t => t.widthMm < w).sort((a, b) => b.widthMm - a.widthMm)[0];
+  let duda = null;                                // la foto tiene ±0,3 mm: si un tip vecino cae en ese margen, hay que probar los dos
+  if (have[0] && under && w - under.widthMm < 0.3) duda = [under.size, have[0].size];
+  else if (have[0] && have[1] && have[0].widthMm - w < 0.3) duda = [have[0].size, have[1].size];
+  return { a: have[0]?.size, b: have[1]?.size, w, duda };
 }
 function renderCajas() {
   const sg = suggestion();
@@ -992,7 +997,7 @@ function renderNails() {
   }).join('') + (S.h.nsel >= 0 ? `<div class="chips">${NAMES.map(x => `<button data-n="${x}">${x}</button>`).join('')}</div>` : '');
   syncAxis();
   const sg = suggestion();
-  if (sg.w) $('nails').insertAdjacentHTML('beforeend', `<p class="stat">Ancho de ${esc(S.h.nails[S.h.nsel].name)}: <b>${fmt(sg.w)} mm</b>. ` + (sg.a !== undefined ? `Ajustada: <b>${sg.a}</b>` + (sg.b !== undefined ? ` · Una más: <b>${sg.b}</b>` : '') : 'Ningún tip de la cajita es tan ancho.') + '</p>');
+  if (sg.w) $('nails').insertAdjacentHTML('beforeend', `<p class="stat">Ancho de ${esc(S.h.nails[S.h.nsel].name)}: <b>${fmt(sg.w)} mm</b>. ` + (sg.a !== undefined ? `Ajustada: <b>${sg.a}</b>` + (sg.b !== undefined ? ` · Una más: <b>${sg.b}</b>` : '') : 'Ningún tip de la cajita es tan ancho.') + (sg.duda ? `<br>Está en el límite entre <b>${sg.duda[0]}</b> y <b>${sg.duda[1]}</b> (menos de 0,3 mm de diferencia): pruébale las dos.` : '') + '</p>');
 }
 function syncAxis() {
   const n = S.h.nails[S.h.nsel], ok = n && n.ctrl.length >= 3; $('axisBox').hidden = !ok; if (!ok) return;
@@ -1151,7 +1156,15 @@ function renderOrder() {
   drawPrint();
 }
 $('order').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.m) delete S.manos[b.dataset.s][b.dataset.m]; else delete S.order[b.dataset.s][b.dataset.f]; renderOrder() };
-$('orderClear').onclick = () => { S.order = { 'Mano derecha': {}, 'Mano izquierda': {} }; S.manos = { 'Mano derecha': {}, 'Mano izquierda': {} }; renderOrder() };
+$('orderClear').onclick = () => {                 // dos toques para borrar y opción de deshacer
+  const b = $('orderClear');
+  if (!b.dataset.arm) { b.dataset.arm = 1; b.textContent = '¿Seguro? Toca otra vez'; setTimeout(() => { delete b.dataset.arm; b.textContent = 'Quitar todo de la lista' }, 3500); return }
+  delete b.dataset.arm; b.textContent = 'Quitar todo de la lista';
+  const prev = { order: S.order, manos: S.manos };
+  S.order = { 'Mano derecha': {}, 'Mano izquierda': {} }; S.manos = { 'Mano derecha': {}, 'Mano izquierda': {} }; renderOrder();
+  $('msg3').innerHTML = 'Lista vacía. <button type="button" id="orderUndo">Deshacer</button>';
+  $('orderUndo').onclick = () => { S.order = prev.order; S.manos = prev.manos; renderOrder(); $('msg3').textContent = 'Lista recuperada.' };
+};
 $('client').oninput = () => drawPrint(); $('paper').onchange = () => drawPrint(); $('pmode').onchange = () => drawPrint(); $('olPrint').onchange = () => drawPrint();
 
 /* ---------- hoja a tamaño real (300 puntos por pulgada) ---------- */
