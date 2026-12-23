@@ -133,6 +133,9 @@ label.file input{position:absolute;opacity:0;width:1px;height:1px}
 .order div{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1.5px dashed var(--line);padding:6px 0}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script src="../../vendor/supabase-js-2.118.0.umd.js"></script>
+<script src="../../js/config.js"></script>
+<script src="nube.js"></script>
 </head>
 <body>
 
@@ -216,8 +219,8 @@ label.file input{position:absolute;opacity:0;width:1px;height:1px}
       <div id="axisBox" hidden style="margin-top:8px">
         <label class="stat" for="axis">Inclinación de esta uña: <b id="axisOut">0°</b> <span id="axisMode"></span></label>
         <input id="axis" type="range" min="-60" max="60" step="0.5" value="0">
-        <div class="row"><button id="axisAuto" type="button">Automático</button></div>
-        <p class="stat">La línea punteada amarilla es donde se mide el ancho: debe cruzar la uña de lado a lado en su parte más ancha. Si el dedo está torcido, mueve la inclinación hasta que quede atravesada.</p>
+        <div class="row"><button id="axisAuto" type="button">Automático</button><button id="sideReset" type="button">Líneas al contorno</button></div>
+        <p class="stat"><b>Ancho real:</b> arrastra cada <b>línea amarilla</b> (o su bolita) hasta el borde lateral de la uña, justo donde termina la uña y empieza la piel. El ancho se mide de centro a centro de las dos líneas, por la línea punteada. La inclinación las gira para que queden paralelas al dedo.</p>
       </div>
     </div>
     <div class="box">
@@ -526,7 +529,7 @@ const S = {
   order: { 'Mano derecha': {}, 'Mano izquierda': {} }
 };
 let db = null, assets = null, downloads = null;
-const local = {                                    // cajita en este navegador cuando no hay base de datos de Claude
+const local = window.YNCloud?.tips || {           // cajita: en la nube del panel si existe; si no, en este navegador
   open() { return new Promise((res, rej) => { try { const r = indexedDB.open('yuito-nails', 1); r.onupgradeneeded = () => r.result.createObjectStore('tips'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error) } catch (e) { rej(e) } }) },
   async put(size, rec, blob) { const d = await this.open(); return new Promise((res, rej) => { const tx = d.transaction('tips', 'readwrite'); tx.objectStore('tips').put({ rec, blob }, size); tx.oncomplete = res; tx.onerror = () => rej(tx.error) }) },
   async del(size) { const d = await this.open(); return new Promise(res => { const tx = d.transaction('tips', 'readwrite'); tx.objectStore('tips').delete(size); tx.oncomplete = res; tx.onerror = res }) },
@@ -783,9 +786,20 @@ function nailAng(n) { if (n.ang !== undefined) return n.ang; if (n.ctrl.length <
 function nailGeom(n) {                          // ejes según la dirección del dedo (no según la forma de la uña)
   const cur = catmull(n.ctrl, 10), th = nailAng(n), u = { x: Math.cos(th), y: Math.sin(th) };
   let mx = 0, my = 0; cur.forEach(p => { mx += p.x; my += p.y }); mx /= cur.length; my /= cur.length;
-  const e = extents(cur, mx, my, u.x, u.y), nx = -u.y, ny = u.x, wm = (e.w0 + e.w1) / 2;
+  const e = extents(cur, mx, my, u.x, u.y), nx = -u.y, ny = u.x;
+  const w0 = n.side ? n.side[0] : e.w0, w1 = n.side ? n.side[1] : e.w1, wm = (w0 + w1) / 2;   // n.side: líneas amarillas puestas a mano en los bordes
   const cx = mx + nx * wm, cy = my + ny * wm;
-  return { cur, u, width: e.w1 - e.w0, length: e.t1 - e.t0, a: { x: cx + u.x * e.t0, y: cy + u.y * e.t0 }, b: { x: cx + u.x * e.t1, y: cy + u.y * e.t1 }, c: { x: cx, y: cy }, w0: e.w0, w1: e.w1, n: { x: nx, y: ny } };
+  return { cur, u, width: w1 - w0, length: e.t1 - e.t0, a: { x: cx + u.x * e.t0, y: cy + u.y * e.t0 }, b: { x: cx + u.x * e.t1, y: cy + u.y * e.t1 }, c: { x: cx, y: cy }, m: { x: mx, y: my }, t0: e.t0, t1: e.t1, w0, w1, n: { x: nx, y: ny } };
+}
+function sidePt(g, off, t) { return { x: g.m.x + g.n.x * off + g.u.x * t, y: g.m.y + g.n.y * off + g.u.y * t } }
+function drawSides(ctx, g, k) {                  // dos líneas amarillas finas en los bordes laterales; el ancho va de centro a centro
+  const L = g.t1 - g.t0, ta = g.t0 - 0.3 * L, tb = g.t1 + 0.3 * L, tm = (g.t0 + g.t1) / 2, th = g.t0 - 0.22 * L;
+  ctx.save(); ctx.strokeStyle = '#ffd400'; ctx.lineWidth = 1.2 * k;
+  [g.w0, g.w1].forEach(off => { const p = sidePt(g, off, ta), q = sidePt(g, off, tb); ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke() });
+  const m1 = sidePt(g, g.w0, tm), m2 = sidePt(g, g.w1, tm);
+  ctx.setLineDash([4 * k, 3 * k]); ctx.lineWidth = 1 * k; ctx.beginPath(); ctx.moveTo(m1.x, m1.y); ctx.lineTo(m2.x, m2.y); ctx.stroke(); ctx.setLineDash([]);
+  [g.w0, g.w1].forEach(off => { const h = sidePt(g, off, th); ctx.fillStyle = '#ffd400'; ctx.beginPath(); ctx.arc(h.x, h.y, 6 * k, 0, 7); ctx.fill(); ctx.lineWidth = 1.2 * k; ctx.strokeStyle = BROWN; ctx.stroke() });
+  ctx.restore();
 }
 function snapTo(p, n) {                         // base en la cutícula, centrado entre los costados, en la dirección del tip
   if (!n || n.ctrl.length < 3) return;
@@ -820,8 +834,7 @@ function drawHand(ctx, V, exp) {
     if (m && n.ctrl.length >= 3) {
       const g = nailGeom(n);
       if (!exp && i === S.h.nsel) {
-        const p1 = { x: g.c.x + g.n.x * g.w0, y: g.c.y + g.n.y * g.w0 }, p2 = { x: g.c.x + g.n.x * g.w1, y: g.c.y + g.n.y * g.w1 };
-        ctx.setLineDash([6 * k, 4 * k]); ctx.lineWidth = 1.5 * k; ctx.strokeStyle = YEL; ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke(); ctx.setLineDash([]);
+        drawSides(ctx, g, k);
       }
       const left = g.cur.reduce((a, b) => b.x < a.x ? b : a);
       label(ctx, k, { x: left.x - 130 * k, y: left.y }, n.name, `uña ${fmt(g.width * m)} mm`, true);
@@ -846,6 +859,16 @@ bindPointers(V2, {
     if (!S.h.img) return null;
     const md = S.h.mode;
     if (md === 'coin') return coinGrab(S.h, ip, V2);
+    if (md !== 'coin' && md !== 'draw' && S.h.nsel >= 0) {       // arrastrar una de las líneas amarillas de los bordes
+      const n = S.h.nails[S.h.nsel];
+      if (n.ctrl.length >= 3) {
+        const g = nailGeom(n), L = g.t1 - g.t0, dx = ip.x - g.m.x, dy = ip.y - g.m.y, o = dx * g.n.x + dy * g.n.y, t = dx * g.u.x + dy * g.u.y;
+        if (t > g.t0 - 0.35 * L && t < g.t1 + 0.35 * L) {
+          const d0 = Math.abs(o - g.w0) * V2.s, d1 = Math.abs(o - g.w1) * V2.s;
+          if (Math.min(d0, d1) < 14) return { k: 'side', n, j: d0 <= d1 ? 0 : 1 };
+        }
+      }
+    }
     if (md === 'edit' && S.h.nsel >= 0) { const n = S.h.nails[S.h.nsel], i = n.ctrl.findIndex(p => Math.hypot(p.x - ip.x, p.y - ip.y) * V2.s < 18); if (i >= 0) return { k: 'np', n, i } }
     if (md === 'draw' && S.h.drawing) { const i = S.h.drawing.findIndex(p => Math.hypot(p.x - ip.x, p.y - ip.y) * V2.s < 18); if (i >= 0) return { k: 'dp', i } }
     if (md !== 'move') return null;
@@ -857,6 +880,11 @@ bindPointers(V2, {
     if (g.k === 'mv') { g.p.x += ip.x - last.x; g.p.y += ip.y - last.y }
     else if (g.k === 'rot') { g.p.angle = Math.atan2(ip.y - g.p.y, ip.x - g.p.x); syncSel(true) }
     else if (g.k === 'np') { g.n.ctrl[g.i] = ip; renderNails() }
+    else if (g.k === 'side') {
+      const G = nailGeom(g.n), o = (ip.x - G.m.x) * G.n.x + (ip.y - G.m.y) * G.n.y, sd = [G.w0, G.w1];
+      sd[g.j] = g.j === 0 ? Math.min(o, sd[1] - 2) : Math.max(o, sd[0] + 2); g.n.side = sd;
+      S.h.placed.forEach(p => { if (p.nail === g.n) snapTo(p, g.n) }); renderNails(); lenCheck();
+    }
     else if (g.k === 'dp') S.h.drawing[g.i] = ip;
     else coinMove(S.h, g, ip, last);
   },
@@ -898,7 +926,7 @@ $('nDel').onclick = () => { if (S.h.nsel < 0) return; const n = S.h.nails[S.h.ns
 $('fit2').onclick = () => autoFit(S.h, t => $('msg2').textContent = t);
 $('f2').onchange = $('f2b').onchange = async e => {
   const f = e.target.files[0]; if (!f) return; $('e2').hidden = true;
-  S.h.img = await loadImg(f); Object.assign(S.h, { id: Date.now(), P: null, coin: null, nails: [], nsel: -1, drawing: null, placed: [], sel: -1 });
+  S.h.img = await loadImg(f); Object.assign(S.h, { file: f, id: Date.now(), P: null, coin: null, nails: [], nsel: -1, drawing: null, placed: [], sel: -1 });
   V2.img = S.h.img; V2.fit(); mode2('coin'); upd(); syncSel();
 };
 function renderNails() {
@@ -923,6 +951,7 @@ function setAxis(n, ang) {
 $('axis').oninput = () => { const n = S.h.nails[S.h.nsel]; if (!n) return; setAxis(n, S.h.dir + +$('axis').value * Math.PI / 180);
   $('axisOut').textContent = (+$('axis').value).toFixed(1).replace('.', ',') + '°'; $('axisMode').textContent = '(a mano)'; V2.render(); lenCheck() };
 $('axis').onchange = () => { renderNails(); renderCajas(); syncSel(true) };
+$('sideReset').onclick = () => { const n = S.h.nails[S.h.nsel]; if (!n) return; delete n.side; S.h.placed.forEach(p => { if (p.nail === n) snapTo(p, n) }); renderNails(); renderCajas(); syncSel(); lenCheck() };
 $('axisAuto').onclick = () => { const n = S.h.nails[S.h.nsel]; if (!n) return; setAxis(n, undefined); renderNails(); renderCajas(); syncSel(); lenCheck() };
 $('nails').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -1168,6 +1197,33 @@ mode1('coin'); mode2('move'); upd(); syncSel(); renderOrder();
 document.querySelectorAll('.msg').forEach(el => new MutationObserver(() => { el.classList.remove('flash'); void el.offsetWidth; if (el.textContent) el.classList.add('flash') }).observe(el, { childList: true, characterData: true, subtree: true }));
 document.fonts?.ready.then(() => { V1.render(); V2.render(); drawPrint() });
 
+/* ---------- conexión opcional con el panel (guardar y retomar mediciones) ---------- */
+let tipsReadyRes; const tipsReady = new Promise(r => tipsReadyRes = r);
+window.YN = {
+  tipsReady,
+  hasHand: () => !!S.h.img,
+  exportHand() {
+    const nails = S.h.nails.map(n => ({ ctrl: n.ctrl.map(p => ({ x: +p.x.toFixed(2), y: +p.y.toFixed(2) })), name: n.name, ang: n.ang, side: n.side, flip: n.flip }));
+    const placed = S.h.placed.map(p => ({ size: p.tip.size, x: p.x, y: p.y, angle: p.angle, op: p.op, nail: S.h.nails.indexOf(p.nail) }));
+    const tallas = NAMES.map(nm => { const p = S.h.placed.find(q => q.nail && q.nail.name === nm); return p ? String(p.tip.size) : '' });
+    const m = mmH(), anchos = NAMES.map(nm => { const n = S.h.nails.find(q => q.name === nm && q.ctrl.length >= 3); return n && m ? +(nailGeom(n).width * m).toFixed(1) : null });
+    return { state: { coin: S.h.coin, coinSel: $('coin2').value, coinOther: $('coin2mm').value, dir: S.h.dir, nails, placed, shape: S.shape, ext: S.ext, w: S.h.img.naturalWidth, h: S.h.img.naturalHeight, tallas, anchos }, file: S.h.file || null };
+  },
+  async importHand(st, blob) {
+    await tipsReady;
+    $('e2').hidden = true; S.h.img = await loadImg(blob);
+    Object.assign(S.h, { file: blob, id: Date.now(), P: null, coin: st.coin || null, dir: st.dir || 0, nsel: -1, drawing: null, sel: -1,
+      nails: (st.nails || []).map(n => ({ ctrl: n.ctrl, name: n.name, flip: !!n.flip, ...(n.ang !== undefined && n.ang !== null ? { ang: n.ang } : {}), ...(n.side ? { side: n.side } : {}) })) });
+    S.h.placed = (st.placed || []).filter(p => S.tips[p.size]).map(p => ({ tip: S.tips[p.size], x: p.x, y: p.y, angle: p.angle, op: p.op ?? 0.55, nail: S.h.nails[p.nail] || null }));
+    $('coin2').value = st.coinSel || '22.4'; $('coin2mm').value = st.coinOther || ''; $('coin2mm').hidden = $('coin2').value !== 'other';
+    [...$('dirs').children].forEach(x => x.classList.toggle('on', Math.abs(+x.dataset.d * Math.PI / 180 - S.h.dir) < 1e-6));
+    if (st.shape) { S.shape = st.shape; $('shape').value = st.shape } if (st.ext !== undefined) { S.ext = st.ext; $('ext').value = st.ext; $('extOut').textContent = fmt(S.ext) + ' mm' }
+    V2.img = S.h.img; tab(2); V2.fit(); mode2('move'); upd(); syncSel(); lenCheck();
+    return (st.placed || []).filter(p => !S.tips[p.size]).map(p => p.size);
+  },
+  setClient(name) { $('client').value = name || ''; drawPrint() }
+};
+
 /* ---------- cajita guardada en la página ---------- */
 (async () => {
   try { db = await window.claude?.use?.('db') || null; assets = await window.claude?.use?.('assets') || null; downloads = await window.claude?.use?.('downloads') || null } catch (e) { }
@@ -1175,8 +1231,8 @@ document.fonts?.ready.then(() => { V1.render(); V2.render(); drawPrint() });
   if (!db || !assets) {
     db = null; assets = null;
     try { for (const { rec, blob } of await local.all()) { if (S.tips[rec.size]) continue; const t = { ...rec, url: URL.createObjectURL(blob) }; await hydrate(t); S.tips[t.size] = t } renderCajas() }
-    catch (e) { note.dataset.busy = 1; note.textContent = 'En este navegador la cajita no se puede guardar: los tips se pierden al cerrar.' }
-    return;
+    catch (e) { note.dataset.busy = 1; note.textContent = window.YNCloud ? 'No se pudo abrir la cajita guardada: revise que tenga la sesión del panel abierta.' : 'En este navegador la cajita no se puede guardar: los tips se pierden al cerrar.' }
+    tipsReadyRes(); return;
   }
   note.dataset.busy = 1; note.textContent = 'Abriendo la cajita…';
   const timer = setTimeout(() => { note.textContent = 'No se pudo abrir la cajita guardada.' }, 10000);
@@ -1185,6 +1241,7 @@ document.fonts?.ready.then(() => { V1.render(); V2.render(); drawPrint() });
     for (const d of snap.docs) { const r = d.data(); if (S.tips[r.size]) continue; const t = { ...r, url: '/_blob/' + r.assetId }; await hydrate(t); S.tips[t.size] = t }
     delete note.dataset.busy; renderCajas();
   } catch (e) { clearTimeout(timer); note.textContent = 'No se pudo abrir la cajita guardada.' }
+  tipsReadyRes();
 })();
 }
 </script>

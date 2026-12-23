@@ -19,6 +19,7 @@ window.Yuito = window.Yuito || {};
 
   Y.adminApi = {
     friendly: friendly,
+    client: function () { return db; },
     configured: function () { var s = Y.config.supabase; return !!(s && s.url && s.publishableKey && window.supabase && window.supabase.createClient); },
     init: function () {
       if (!this.configured()) return false;

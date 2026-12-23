@@ -3,7 +3,7 @@
    productos no se borra (23503), borrado en cascada de fotos, escritura solo
    para el administrador (42501), lectura de ocultos solo para el administrador. */
 (function () {
-  var cfg = window.__MOCK__ || { users: [] }, state = Object.assign({ categories: [], products: [], product_images: [], files: {} }, cfg.state || {}), session = null, listeners = [], uid = 1;
+  var cfg = window.__MOCK__ || { users: [] }, state = Object.assign({ categories: [], products: [], product_images: [], nails_pedidos: [], nails_insumos: [], nails_tips: [], files: {} }, cfg.state || {}), session = cfg.autoLogin ? { id: 'user-auto', email: 'duena@yuito.test', admin: true } : null, listeners = [], uid = 1;
   function id() { return 'id-' + (uid++); }
   function isAdmin() { return !!(session && session.admin); }
   function err(code, message) { return { code: code, message: message }; }
@@ -22,6 +22,7 @@
       select: function (cols) { if (q.op === 'select') q.cols = cols; q.embed = /product_images/.test(cols || ''); return api; },
       insert: function (b) { q.op = 'insert'; q.body = b; return api; },
       update: function (b) { q.op = 'update'; q.body = b; return api; },
+      upsert: function (b) { q.op = 'upsert'; q.body = b; return api; },
       delete: function () { q.op = 'delete'; return api; },
       eq: function (c, v) { q.filters.push([c, v]); return api; },
       order: function (c) { q.sort.push(c); return api; },
@@ -35,7 +36,10 @@
       if (table === 'admins') return { data: isAdmin() ? [{ user_id: session.id }] : [], error: null };
       var write = q.op !== 'select';
       if (write && !isAdmin()) return { data: null, error: err('42501', 'new row violates row-level security policy') };
+      if (table === 'nails_tips' && q.op === 'upsert') { var ex = T.filter(function (r) { return r.talla === q.body.talla; })[0]; if (ex) Object.assign(ex, q.body); else T.push(Object.assign({}, q.body)); return { data: null, error: null }; }
       if (q.op === 'insert') {
+        if (table === 'nails_pedidos') q.body = Object.assign({ telefono: '', entrega: null, estado: 'midiendo', dedos: ['', '', '', '', ''], tallas: {}, notas: '', ref_path: null, medicion: {}, cotizacion: null }, q.body);
+        if (table === 'nails_insumos') q.body = Object.assign({ nota: '', sort_order: 0 }, q.body);
         var row = Object.assign({ id: id(), created_at: new Date().toISOString() }, q.body);
         if (table === 'products') { row = Object.assign({ description: '', kind: 'pieza', status: 'oculto', availability: 'disponible', featured: false, image_mode: 'recorte', sort_order: 0, price_cop: null, tile_color: null, cta_label: null, whatsapp_message: null }, row);
           if (!row.name || !String(row.name).trim()) e = err('23514', 'check constraint'); if (T.some(function (r) { return r.slug === row.slug; })) e = err('23505', 'duplicate key'); }
@@ -80,8 +84,11 @@
         if (!isAdmin()) return { data: null, error: { message: 'new row violates row-level security policy' } };
         if (['image/jpeg', 'image/png', 'image/webp'].indexOf(blob.type) < 0) return { data: null, error: { message: 'mime type not supported' } };
         if (blob.size > 5242880) return { data: null, error: { message: 'The object exceeded the maximum allowed size' } };
-        if (state.files[path]) return { data: null, error: { message: 'The resource already exists' } };
+        if (state.files[path] && !(o && o.upsert)) return { data: null, error: { message: 'The resource already exists' } };
         state.files[path] = blob; return { data: { path: path }, error: null }; }); },
+      download: function (path) { return Promise.resolve(state.files[path] ? { data: state.files[path], error: null } : { data: null, error: { message: 'Object not found' } }); },
+      list: function (prefix) { return Promise.resolve({ data: Object.keys(state.files).filter(function (k) { return k.indexOf(prefix + '/') === 0; }).map(function (k) { return { name: k.slice(prefix.length + 1) }; }), error: null }); },
+      createSignedUrl: function (path) { return Promise.resolve(state.files[path] ? { data: { signedUrl: URL.createObjectURL(state.files[path]) }, error: null } : { data: null, error: { message: 'Object not found' } }); },
       remove: function (paths) { return Promise.resolve().then(function () { if (!isAdmin()) return { data: null, error: { message: 'row-level security' } }; paths.forEach(function (p) { delete state.files[p]; }); return { data: [], error: null }; }); }
     }; } }
   }; } };

@@ -2,7 +2,7 @@
 window.Yuito = window.Yuito || {};
 (function (Y) {
   var el = Y.dom.el, A = Y.adminApi, U = Y.ui, shell, main, current = 'productos';
-  var TABS = [['productos', 'Productos', 'viewProducts'], ['nails', 'Nails', 'viewNails'], ['medidor', 'Medidor de uñas', 'viewMedidor'], ['categorias', 'Categorías', 'viewCategories'], ['respaldo', 'Respaldo', 'viewBackup']];
+  var TABS = [['productos', 'Productos', 'viewProducts'], ['nails', 'Nails', 'viewNails'], ['medidor', 'Medidor de uñas', 'viewMedidor'], ['pedidos', 'Pedidos uñas', 'viewNailsPedidos'], ['insumos', 'Insumos', 'viewInsumos'], ['cotizador', 'Cotizador', 'viewCotizador'], ['categorias', 'Categorías', 'viewCategories'], ['respaldo', 'Respaldo', 'viewBackup']];
 
   function show(node) { Y.dom.clear(main); main.appendChild(node); }
   function setShell(on) { shell.hidden = !on; }
@@ -40,6 +40,7 @@ window.Yuito = window.Yuito || {};
     var t = TABS.filter(function (x) { return x[0] === id; })[0]; Y[t[2]].mount(host);
   }
 
+  Y.adminGo = function (id) { go(id); window.scrollTo(0, 0); };
   function enter() {
     return A.isAdmin().then(function (ok) {
       if (!ok) return A.signOut().then(function () { login('Esta cuenta no tiene permiso de administración.'); });
