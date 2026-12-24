@@ -113,7 +113,7 @@ const restore = j => `(function(){var d=${j};window.__MOCK__=window.__MOCK__||{}
       await t('en el medidor la foto de la mano se carga con un toque', async () => {
         await m3.locator('#ynStrip figure', { hasText: 'Mano izq.' }).locator('button.ph').click();
         await m3.waitForFunction(() => /cargada/.test(document.getElementById('ynMsg').textContent));
-        assert.equal(await m3.inputValue('#ynMano'), 'Mano izquierda'); assert(await m3.evaluate(() => window.YN.hasHand()));
+        assert.equal(await m3.inputValue('#ynMano'), 'Mano izquierda'); await m3.waitForFunction(() => window.YN.hasHand(), null, { timeout: 8000 });
       });
       await t('la foto de tips se carga en la pestaña 1', async () => {
         await m3.locator('#ynStrip figure', { hasText: 'Tips' }).locator('button.ph').click();
