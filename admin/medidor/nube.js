@@ -73,7 +73,7 @@
       '.ynbar select{min-height:44px}.ynbar .ynmsg{flex-basis:100%;margin:0;font-size:14px;color:var(--soft)}.ynbar .grow{flex:1 1 180px}';
     document.head.appendChild(css);
     var bar = document.createElement('div'); bar.className = 'ynbar';
-    bar.innerHTML = '<div><a class="back" href="../">← Panel</a>' +
+    bar.innerHTML = '<div><a class="back" href="/admin/">← Panel</a>' +
       '<select class="grow" id="ynCli" aria-label="Clienta"><option value="">Elija la clienta…</option></select>' +
       '<select id="ynMano" aria-label="Mano"><option>Mano derecha</option><option>Mano izquierda</option></select>' +
       '<button type="button" id="ynOpen">Abrir guardada</button><button type="button" id="ynSave" class="main">Guardar medición</button>' +

@@ -112,7 +112,7 @@ window.Yuito = window.Yuito || {};
         '<p class="pmeta">' + (p.dedos && p.dedos.some(Boolean) ? DEDOS.map(function (d, i) { return p.dedos[i] ? '<b>' + d + ':</b> ' + esc(p.dedos[i]) : ''; }).filter(Boolean).join(' · ') : 'Sin diseño definido.') + '</p>' +
         (p.notas ? '<p class="pmeta">' + esc(p.notas) + '</p>' : '') +
         (c ? '<p class="pmeta"><b>Cotización:</b> sugerido ' + money(c.sugerido) + (c.cobrado ? ' · cobrado ' + money(c.cobrado) + ' · le quedó ' + money(c.ganancia) : '') + '</p>' : '') +
-        '<div class="pactions"><a class="btn sm" href="medidor/?pedido=' + p.id + '">Abrir medición</a><button class="btn sm alt" type="button" data-act="cot" data-id="' + p.id + '">Cotizar</button>' +
+        '<div class="pactions"><a class="btn sm" href="/admin/medidor/?pedido=' + p.id + '">Abrir medición</a><button class="btn sm alt" type="button" data-act="cot" data-id="' + p.id + '">Cotizar</button>' +
         '<button class="btn sm alt" type="button" data-act="edit" data-id="' + p.id + '">Editar</button><button class="btn sm alt danger-o" type="button" data-act="del" data-id="' + p.id + '">Eliminar</button></div></article>';
     }
     function load() { st.hidden = false; return api.pedidos().then(function (r) { rows = r; st.hidden = true; draw(); }, fail(host, st)); }
